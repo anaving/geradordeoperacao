@@ -77,8 +77,13 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
 .toggle{display:flex;gap:10px}
 .toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:52px;font-family:inherit}
 .toggle button.active{background:var(--yellow);color:#16283f;border-color:var(--yellow)}
-.chips{display:flex;gap:16px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
 .chips label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--text);font-weight:500;cursor:pointer;text-transform:none;letter-spacing:0}
+.chip{flex:1 1 auto;min-width:120px;padding:13px 16px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:52px;font-family:inherit}
+.chip:hover{border-color:var(--yellow)}
+.chip.active{background:var(--yellow);color:#16283f;border-color:var(--yellow)}
+.bop-fixed{font-family:var(--condensed);font-size:22px;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin:18px 0 4px}
+.bop-fixed span{color:#8a6d00}
 .officer,.ait-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .officer select{flex:0 0 118px;min-width:0}
 .officer input{flex:1;min-width:150px}
@@ -164,27 +169,29 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
         <button type="button" class="btn btn-yellow" id="useSavedBtn" style="flex:1">Usar meus dados salvos</button>
         <button type="button" class="btn btn-light" id="clearBtn" style="flex:1">Limpar / Nova operação</button>
       </div>
-      <div class="hint">“Usar meus dados salvos” preenche BOp, equipe, viatura, SP e rodovia. “Limpar” esvazia todos os campos.</div>
+      <div class="hint">“Usar meus dados salvos” preenche equipe, viatura, SP e rodovia. “Limpar” esvazia todos os campos.</div>
       <div data-fisc-only>
         <label for="opName">Nome da operação</label>
         <input type="text" id="opName" placeholder="Ex.: Impacto / Feriados e Compras Final de Ano">
         <div class="hint">Aparece no título, em letras maiúsculas.</div>
       </div>
+      <label>Período</label>
+      <div class="toggle" id="periodToggle" role="group" aria-label="Período">
+        <button type="button" data-period="Manhã">Manhã</button>
+        <button type="button" data-period="Tarde">Tarde</button>
+        <button type="button" data-period="Noite">Noite</button>
+      </div>
       <div class="row">
-        <div>
-          <label for="period">Período</label>
-          <select id="period"><option value="" selected>Selecione</option><option value="Manhã">Manhã</option><option value="Tarde">Tarde</option><option value="Noite">Noite</option></select>
-        </div>
         <div class="small">
           <label for="day">Dia</label>
           <input type="text" id="day" inputmode="numeric" maxlength="2">
         </div>
+        <div>
+          <label for="batalhao">Batalhão</label>
+          <input type="text" id="batalhao" placeholder="Ex.: Segundo">
+        </div>
       </div>
-      <label for="batalhao">Batalhão</label>
-      <input type="text" id="batalhao" placeholder="Ex.: Segundo">
-      <label for="bop">Equipe Patrulha da BOp</label>
-      <input type="text" id="bop" placeholder="Ex.: 270/8">
-      <div class="hint">Na mensagem sai como: <i>Equipe Patrulha da BOp 270/8:</i></div>
+      <div class="bop-fixed">Equipe Patrulha da BOp <span>270/8</span>:</div>
 
       <label>Equipe — policiais</label>
       <div id="officers"></div>
@@ -200,10 +207,10 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
     <div class="card" data-fisc-only>
       <h2><span class="bar"></span>Fiscalização</h2>
       <label>Priorizando fiscalizações de</label>
-      <div class="chips">
-        <label><input type="checkbox" class="fisc-type" value="Automóveis"> Automóveis</label>
-        <label><input type="checkbox" class="fisc-type" value="Motocicletas"> Motocicletas</label>
-        <label><input type="checkbox" class="fisc-type" value="Utilitários"> Utilitários</label>
+      <div class="chips" id="fiscTypes">
+        <button type="button" class="chip" data-type="Automóveis" aria-pressed="false">Automóveis</button>
+        <button type="button" class="chip" data-type="Motocicletas" aria-pressed="false">Motocicletas</button>
+        <button type="button" class="chip" data-type="Utilitários" aria-pressed="false">Utilitários</button>
       </div>
 
       <label>Foi feito em SP ou SPA?</label>
@@ -322,13 +329,14 @@ var RADAR_POINTS=[
 var BLANK="___";
 function blank(v){var s=String(v==null?"":v).trim();return s?s:BLANK}
 var state={
- mode:null, loc:"SP",
+ mode:null, loc:"SP", period:"", types:[],
  officers:[{rank:"Cb",name:""},{rank:"Sd",name:""}],
  ait:[{art:"",roman:"",qty:""}],
  kmDigits:"",
  radarPointId:null,
  photos:[]
 };
+var BOP="270/8";
 function todayDay(){return new Date().getDate()}
 function capitalizeName(s){
  return String(s||"").trim().split(/\s+/).filter(Boolean).map(function(w){
@@ -361,7 +369,7 @@ function renderPreviewText(t){
  return esc(t).replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
 }
 function periodWord(){
- var p=$("period").value;
+ var p=state.period;
  if(!p) return BLANK;
  return p==="Manh\u00e3"?"manh\u00e3":p==="Tarde"?"tarde":"noite";
 }
@@ -378,7 +386,7 @@ function viatura(){var s=String($("viaturaSuffix").value||"").replace(/\D/g,"").
 function buildMessage(){
  var day=blank($("day").value);
  var bat=batalhaoText();
- var bop=blank($("bop").value);
+ var bop=BOP;
  var head="Na "+periodWord()+" de hoje ("+day+"), Policiais Militares do "+bat+", realizaram ";
  if(state.mode==="radar"){
    var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId});
@@ -394,7 +402,7 @@ function buildMessage(){
  }
  var opRaw=$("opName").value.trim();
  var opName=opRaw?opRaw.toUpperCase():BLANK;
- var types=Array.prototype.slice.call(document.querySelectorAll(".fisc-type:checked")).map(function(c){return c.value});
+ var types=state.types.slice();
  var typesTxt=types.length===0?BLANK:types.length===1?types[0]:types.slice(0,-1).join(", ")+" e "+types[types.length-1];
  var locLine;
  if(state.loc==="SPA"){
@@ -435,6 +443,15 @@ function update(){
  document.querySelectorAll("[data-radar-only]").forEach(function(el){el.classList.toggle("hidden",state.mode!=="radar")});
  $("tabRadar").classList.toggle("active",state.mode==="radar");
  $("tabFisc").classList.toggle("active",state.mode==="fiscalizacao");
+ document.querySelectorAll("#periodToggle button").forEach(function(b){
+   b.classList.toggle("active",b.getAttribute("data-period")===state.period);
+   b.setAttribute("aria-pressed",b.getAttribute("data-period")===state.period?"true":"false");
+ });
+ document.querySelectorAll("#fiscTypes .chip").forEach(function(b){
+   var on=state.types.indexOf(b.getAttribute("data-type"))!==-1;
+   b.classList.toggle("active",on);
+   b.setAttribute("aria-pressed",on?"true":"false");
+ });
  document.querySelectorAll("[data-sp-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SP")});
  document.querySelectorAll("[data-spa-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SPA")});
  $("locSP").classList.toggle("active",state.loc==="SP");
@@ -562,9 +579,8 @@ function setMode(m){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function clearAll(){
- ["opName","day","batalhao","bop","viaturaSuffix","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){$(id).value=""});
- $("period").value="";
- document.querySelectorAll(".fisc-type").forEach(function(c){c.checked=false});
+ ["opName","day","batalhao","viaturaSuffix","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){$(id).value=""});
+ state.period=""; state.types=[];
  state.officers=[{rank:"Cb",name:""},{rank:"Sd",name:""}];
  state.ait=[{art:"",roman:"",qty:""}];
  state.kmDigits=""; state.radarPointId=null; state.photos=[]; state.loc="SP";
@@ -573,7 +589,6 @@ function clearAll(){
  toast("Campos limpos \u2014 nova opera\u00e7\u00e3o.");
 }
 function useSaved(){
- $("bop").value="270/8";
  state.officers=[{rank:"Cb",name:"Marques"},{rank:"Cb",name:"Ana"}];
  $("viaturaSuffix").value="12";
  $("spNumber").value="270";
@@ -602,10 +617,20 @@ $("kmInput").addEventListener("input",function(){
 $("viaturaSuffix").addEventListener("input",function(){
  $("viaturaSuffix").value=$("viaturaSuffix").value.replace(/\D/g,"").slice(0,2); update();
 });
-["opName","period","day","batalhao","bop","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){
+["opName","day","batalhao","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){
  $(id).addEventListener("input",update); $(id).addEventListener("change",update);
 });
-document.querySelectorAll(".fisc-type").forEach(function(c){c.addEventListener("change",update)});
+document.querySelectorAll("#periodToggle button").forEach(function(b){
+ b.addEventListener("click",function(){state.period=b.getAttribute("data-period");update()});
+});
+document.querySelectorAll("#fiscTypes .chip").forEach(function(b){
+ b.addEventListener("click",function(){
+   var t=b.getAttribute("data-type");
+   var i=state.types.indexOf(t);
+   if(i===-1){state.types.push(t)}else{state.types.splice(i,1)}
+   update();
+ });
+});
 $("copyBtn").addEventListener("click",function(){
  var t=buildMessage();
  function done(){toast("Mensagem copiada!")}
