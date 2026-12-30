@@ -15,7 +15,7 @@
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 a{color:#8a6d00}
-.wrap{max-width:672px;margin:0 auto;padding:0 16px 110px}
+.wrap{max-width:672px;margin:0 auto;padding:0 16px 150px}
 .topbar{height:10px;background:linear-gradient(180deg,#ffe45c 0%,#f5c518 55%,#d9ad00 100%);border-radius:0 0 6px 6px;box-shadow:0 2px 8px rgba(245,197,24,.45)}
 header.top{text-align:center;padding:18px 0 4px}
 header.top h1{margin:0;font-family:var(--condensed);font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
@@ -32,9 +32,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1;min-width:140px}
-.row .small{flex:0 0 120px;min-width:100px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none;font-family:inherit}
+.row>*{flex:1;min-width:120px}
+.row .small{flex:0 0 110px;min-width:90px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:52px;text-decoration:none;font-family:inherit}
 .btn-yellow{background:var(--yellow);color:#16283f}
 .btn-green{background:var(--green);color:#fff}
 .btn-dark{background:#16283f;color:#fff}
@@ -43,24 +43,50 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-block{width:100%}
 .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:560px){.mode-cards{grid-template-columns:1fr}}
-.mode-card{background:#fff;border:2px solid var(--line2);border-radius:var(--radius);padding:22px 18px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit}
+@media(max-width:560px){
+  .mode-cards{grid-template-columns:1fr}
+  .wrap{padding:0 14px 210px}
+  header.top{padding:10px 0 2px}
+  header.top h1{font-size:30px}
+  header.top p{font-size:14px;margin-top:6px}
+  .card{padding:16px}
+  .row{flex-direction:column;gap:0}
+  .row>*{min-width:0}
+  .row .small{flex:1;min-width:0}
+  /* Officer: rank + remove on one line, name full width below */
+  .officer{flex-wrap:wrap}
+  .officer select{flex:0 0 130px}
+  .officer .icon-btn{margin-left:auto}
+  .officer input{flex:1 1 100%;min-width:0}
+  /* AIT: article full width on line 1, roman + quantity + remove on line 2 */
+  .ait-row{flex-wrap:wrap}
+  .ait-row input.art{flex:1 1 100%;min-width:0}
+  .ait-row input.roman{flex:1;min-width:0}
+  .ait-row input.qty{flex:0 0 84px}
+  .fixed-bar-inner{grid-template-columns:1fr 1fr}
+  .fixed-bar-inner .btn-wa{grid-column:1 / -1}
+  #toast{bottom:210px}
+}
+@media(min-width:561px){
+  .fixed-bar-inner{grid-template-columns:1.2fr 1fr 1fr}
+}
+.mode-card{background:#fff;border:2px solid var(--line2);border-radius:var(--radius);padding:24px 20px;min-height:96px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit}
 .mode-card:hover,.mode-card.active{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.3)}
 .mode-card strong{display:block;font-family:var(--condensed);font-size:28px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .mode-card span{color:var(--muted);font-size:14px}
 .toggle{display:flex;gap:10px}
-.toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:48px;font-family:inherit}
+.toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:52px;font-family:inherit}
 .toggle button.active{background:var(--yellow);color:#16283f;border-color:var(--yellow)}
 .chips{display:flex;gap:16px;flex-wrap:wrap}
 .chips label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--text);font-weight:500;cursor:pointer;text-transform:none;letter-spacing:0}
-.officer,.ait-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.officer select{flex:0 0 118px}
-.officer input{flex:1}
-.ait-row input.art{flex:1}
-.ait-row input.roman{flex:0 0 100px;text-transform:uppercase}
-.ait-row input.qty{flex:0 0 70px}
-.icon-btn{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--red);font-size:20px;cursor:pointer}
-.preset{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line2);color:var(--text);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font-size:16px;font-family:inherit}
+.officer,.ait-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.officer select{flex:0 0 118px;min-width:0}
+.officer input{flex:1;min-width:150px}
+.ait-row input.art{flex:1;min-width:150px}
+.ait-row input.roman{flex:0 0 100px;min-width:0;text-transform:uppercase}
+.ait-row input.qty{flex:0 0 70px;min-width:0}
+.icon-btn{flex:0 0 48px;height:48px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--red);font-size:20px;line-height:1;cursor:pointer}
+.preset{display:block;width:100%;min-height:56px;text-align:left;background:#fff;border:2px solid var(--line2);color:var(--text);border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;font-size:16px;font-family:inherit}
 .preset:hover{border-color:var(--yellow)}
 .preset.active{border-color:var(--yellow);background:#fffbe6}
 .preset small{display:block;color:var(--muted);margin-top:3px}
@@ -69,10 +95,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
 .preview strong{color:#16283f}
 .preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .preview-head b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d6b2f}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
 .photo{position:relative;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#000}
-.photo img{width:100%;height:110px;object-fit:cover;display:block}
-.photo button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:16px;cursor:pointer}
+.photo img{width:100%;height:120px;object-fit:cover;display:block}
+.photo button{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .history-item{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:13px}
 .history-item pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:8px 0;font-size:13px;color:var(--muted);max-height:140px;overflow:auto}
 .history-item .row-btns{display:flex;gap:8px}
@@ -86,14 +112,13 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
 .note{background:#fffbe6;border:1px solid #f0df9a;border-radius:10px;padding:10px 12px;font-size:13px;color:#6b5a00;margin-top:12px}
 .msg{font-size:14px;margin-top:8px;min-height:20px}
 .msg.ok{color:#1d7a3a}.msg.warn{color:#8a6d00}
-#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--yellow);color:#16283f;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:var(--yellow);color:#16283f;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .hidden{display:none!important}
 .viatura-wrap{display:flex;align-items:stretch;gap:0}
 .viatura-wrap .prefix{background:#eef1f5;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center}
 .viatura-wrap input{border-radius:0 10px 10px 0;text-align:center;letter-spacing:2px}
 .fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line2);box-shadow:0 -4px 16px rgba(22,40,63,.12)}
 .fixed-bar-inner{max-width:672px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
-@media(max-width:560px){.fixed-bar-inner{grid-template-columns:1fr 1fr}.fixed-bar-inner .btn-wa{grid-column:1 / -1}}
 </style>
 </head>
 <body>
@@ -110,8 +135,8 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
     <h2><span class="bar"></span>Qual é a operação?</h2>
     <p class="hint" style="margin-top:0">Escolha o tipo de operação para começar. Dá para trocar depois sem perder o que foi preenchido.</p>
     <div class="mode-cards">
-      <button type="button" class="mode-card" data-start-mode="radar"><strong>📡 Radar</strong><span>Operação Impacto / Controle de Velocidade (Radar) — pontos pré-cadastrados.</span></button>
-      <button type="button" class="mode-card" data-start-mode="fiscalizacao"><strong>🚓 Fiscalização</strong><span>Operação Impacto / Feriados e Compras Final de Ano — SP ou SPA, resultados e AIT.</span></button>
+      <button type="button" class="mode-card" data-start-mode="radar"><strong>Radar</strong><span>Operação Impacto / Controle de Velocidade (Radar) — pontos pré-cadastrados.</span></button>
+      <button type="button" class="mode-card" data-start-mode="fiscalizacao"><strong>Fiscalização</strong><span>Operação Impacto / Feriados e Compras Final de Ano — SP ou SPA, resultados e AIT.</span></button>
     </div>
   </div>
   <footer class="credit">
@@ -124,8 +149,8 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
 <section id="app" class="hidden">
   <div class="card" style="padding:14px 18px">
     <div class="toggle" role="group" aria-label="Tipo de operação">
-      <button type="button" id="tabRadar">📡 Radar</button>
-      <button type="button" id="tabFisc">🚓 Fiscalização</button>
+      <button type="button" id="tabRadar">Radar</button>
+      <button type="button" id="tabFisc">Fiscalização</button>
     </div>
   </div>
 
@@ -234,7 +259,7 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
       <label>Artigos — AIT</label>
       <div id="aitList"></div>
       <button type="button" class="btn btn-dark" id="addAit" style="margin-top:6px">+ Adicionar artigo</button>
-      <div class="hint">Digite o artigo e o número romano — ele sai em caixa alta na mensagem mesmo digitado em minúsculo (xviii → XVIII). Para Diversos, digite “Diversos” no campo do artigo.</div>
+      <div class="hint">Digite o artigo e o número romano — ele sai em caixa alta na mensagem mesmo digitado em minúsculo (xviii vira XVIII). Para Diversos, digite “Diversos” no campo do artigo.</div>
     </div>
 
     <div class="card" data-radar-only>
@@ -248,7 +273,7 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
       <h2><span class="bar"></span>Fotos</h2>
       <p class="hint" id="photoHint" style="margin-top:0"></p>
       <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
-      <button type="button" class="btn btn-dark" id="photoBtn">📷 Subir imagem</button>
+      <button type="button" class="btn btn-dark" id="photoBtn">Subir imagem</button>
       <span id="photoCounter" style="margin-left:10px;color:var(--muted);font-size:14px"></span>
       <div class="photos" id="photoGrid"></div>
     </div>
@@ -275,9 +300,9 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
 
 <div class="fixed-bar">
   <div class="fixed-bar-inner">
-    <button type="button" class="btn btn-green btn-wa" id="waBtn">💬 Enviar no WhatsApp</button>
-    <button type="button" class="btn btn-yellow" id="copyBtn">📋 Copiar mensagem</button>
-    <button type="button" class="btn btn-dark" id="saveBtn">💾 Salvar</button>
+    <button type="button" class="btn btn-green btn-wa" id="waBtn">Enviar no WhatsApp</button>
+    <button type="button" class="btn btn-yellow" id="copyBtn">Copiar mensagem</button>
+    <button type="button" class="btn btn-dark" id="saveBtn">Salvar</button>
   </div>
 </div>
 
