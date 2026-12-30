@@ -6,96 +6,99 @@
 <title>Gerador de Mensagem de Operação — Policiamento Rodoviário</title>
 <style>
 :root{
-  --bg:#0a0f1c; --panel:#121b30; --panel2:#0e1626; --line:#22304d;
-  --text:#eef2f8; --muted:#9fb0c8; --yellow:#ffd400; --yellow-dark:#c9a800;
-  --green:#22a565; --red:#d64545; --radius:14px;
+  --bg:#eef1f5; --surface:#ffffff; --line:#dbe2ea; --line2:#cbd5e1;
+  --text:#16283f; --muted:#5b6b80; --yellow:#f5c518; --yellow-dark:#d9ad00;
+  --green:#25d366; --green-dark:#1da851; --red:#d64545; --radius:14px;
+  --condensed:"Barlow Condensed","Arial Narrow","Helvetica Neue Condensed",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
-a{color:var(--yellow)}
-.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
-header.top{text-align:center;padding:10px 0 4px}
-header.top h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:.3px}
-header.top h1 span{color:var(--yellow)}
-header.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
-h2{margin:0 0 12px;font-size:18px}
-h2 .bar{display:inline-block;width:6px;height:20px;background:var(--yellow);border-radius:3px;margin-right:8px;vertical-align:-3px}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+a{color:#8a6d00}
+.wrap{max-width:672px;margin:0 auto;padding:0 16px 110px}
+.topbar{height:10px;background:linear-gradient(180deg,#ffe45c 0%,#f5c518 55%,#d9ad00 100%);border-radius:0 0 6px 6px;box-shadow:0 2px 8px rgba(245,197,24,.45)}
+header.top{text-align:center;padding:18px 0 4px}
+header.top h1{margin:0;font-family:var(--condensed);font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+header.top h1 span{color:#8a6d00}
+header.top p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:0 1px 4px rgba(22,40,63,.06)}
+h2{margin:0 0 12px;font-family:var(--condensed);font-size:26px;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+h2 .bar{display:inline-block;width:6px;height:22px;background:var(--yellow);border-radius:3px;margin-right:8px;vertical-align:-3px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.4px}
 label:first-child{margin-top:0}
-input[type=text],input[type=number],select,textarea{width:100%;background:#0b1425;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 12px;font-size:16px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,212,0,.25)}
+input[type=text],input[type=number],select,textarea{width:100%;background:#fff;border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:12px;font-size:16px;outline:none}
+input::placeholder,textarea::placeholder{color:#9aa7b8}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.35)}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
 .hint{font-size:13px;color:var(--muted);margin-top:6px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1;min-width:140px}
-.row .small{flex:0 0 130px;min-width:110px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none}
-.btn-yellow{background:var(--yellow);color:#111}
+.row .small{flex:0 0 120px;min-width:100px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none;font-family:inherit}
+.btn-yellow{background:var(--yellow);color:#16283f}
 .btn-green{background:var(--green);color:#fff}
-.btn-dark{background:#1b2740;color:var(--text);border:1px solid var(--line)}
-.btn-red{background:transparent;color:#ff8a8a;border:1px solid #5a2b2b}
+.btn-dark{background:#16283f;color:#fff}
+.btn-light{background:#fff;color:var(--text);border:1px solid var(--line2)}
+.btn-red{background:transparent;color:var(--red);border:1px solid #f0b4b4}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-block{width:100%}
 .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:640px){.mode-cards{grid-template-columns:1fr}}
-.mode-card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit}
-.mode-card:hover,.mode-card.active{border-color:var(--yellow)}
-.mode-card strong{display:block;font-size:20px;margin-bottom:6px}
+@media(max-width:560px){.mode-cards{grid-template-columns:1fr}}
+.mode-card{background:#fff;border:2px solid var(--line2);border-radius:var(--radius);padding:22px 18px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit}
+.mode-card:hover,.mode-card.active{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(245,197,24,.3)}
+.mode-card strong{display:block;font-family:var(--condensed);font-size:28px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .mode-card span{color:var(--muted);font-size:14px}
 .toggle{display:flex;gap:10px}
-.toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0b1425;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
-.toggle button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line2);background:#fff;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:48px;font-family:inherit}
+.toggle button.active{background:var(--yellow);color:#16283f;border-color:var(--yellow)}
 .chips{display:flex;gap:16px;flex-wrap:wrap}
-.chips label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--text);font-weight:500;cursor:pointer}
+.chips label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--text);font-weight:500;cursor:pointer;text-transform:none;letter-spacing:0}
 .officer,.ait-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .officer select{flex:0 0 118px}
 .officer input{flex:1}
 .ait-row input.art{flex:1}
-.ait-row input.roman{flex:0 0 110px;text-transform:uppercase}
-.ait-row input.qty{flex:0 0 80px}
-.icon-btn{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#1b2740;color:#ff8a8a;font-size:20px;cursor:pointer}
-.preset{display:block;width:100%;text-align:left;background:#0b1425;border:2px solid var(--line);color:var(--text);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font-size:16px;font-family:inherit}
+.ait-row input.roman{flex:0 0 100px;text-transform:uppercase}
+.ait-row input.qty{flex:0 0 70px}
+.icon-btn{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--red);font-size:20px;cursor:pointer}
+.preset{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line2);color:var(--text);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font-size:16px;font-family:inherit}
 .preset:hover{border-color:var(--yellow)}
-.preset.active{border-color:var(--yellow);background:#241f00}
+.preset.active{border-color:var(--yellow);background:#fffbe6}
 .preset small{display:block;color:var(--muted);margin-top:3px}
-.summary{background:#0b1425;border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px}
-.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
-@media(min-width:900px){.layout{grid-template-columns:1.05fr .95fr}.preview-col{position:sticky;top:14px}}
-.preview{background:#0b141d;border:1px solid #1f3a2a;border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.55;min-height:220px}
-.preview strong{color:#fff}
+.summary{background:#fffbe6;border:1px solid #f0df9a;border-left:5px solid var(--yellow);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px}
+.preview{background:#dcf8c6;border:1px solid #b8e6a0;border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.55;min-height:220px;color:#16283f}
+.preview strong{color:#16283f}
 .preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.preview-head b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#7ee2a8}
-.actions{display:grid;gap:10px;margin-top:14px}
-.actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:480px){.actions .row2{grid-template-columns:1fr}}
+.preview-head b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3d6b2f}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
-.photo{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.photo{position:relative;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#000}
 .photo img{width:100%;height:110px;object-fit:cover;display:block}
 .photo button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:16px;cursor:pointer}
-.history-item{background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:13px}
+.history-item{background:#f7f9fb;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:13px}
 .history-item pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:8px 0;font-size:13px;color:var(--muted);max-height:140px;overflow:auto}
 .history-item .row-btns{display:flex;gap:8px}
 .history-item .row-btns button{padding:8px 12px;font-size:13px;min-height:36px}
-footer.credit{margin-top:28px;background:#0d1526;border:1px solid var(--line);border-top:4px solid var(--yellow);border-radius:var(--radius);overflow:hidden;text-align:center}
+footer.credit{margin-top:28px;background:#0f1c2e;border:1px solid #0f1c2e;border-top:4px solid var(--yellow);border-radius:var(--radius);overflow:hidden;text-align:center;color:#fff}
 footer.credit .logo-wrap{height:150px;overflow:hidden;background:#c98f1a}
 footer.credit .logo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
 footer.credit .credit-text{padding:16px 14px 18px}
-footer.credit .credit-text b{display:block;font-size:16px}
-footer.credit .credit-text span{color:var(--muted);font-size:14px}
-.note{background:#241f00;border:1px solid #5a4d00;border-radius:10px;padding:10px 12px;font-size:13px;color:#ffe98a;margin-top:12px}
+footer.credit .credit-text b{display:block;font-size:16px;color:#fff}
+footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
+.note{background:#fffbe6;border:1px solid #f0df9a;border-radius:10px;padding:10px 12px;font-size:13px;color:#6b5a00;margin-top:12px}
 .msg{font-size:14px;margin-top:8px;min-height:20px}
-.msg.ok{color:#7ee2a8}.msg.warn{color:#ffb84d}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yellow);color:#111;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.msg.ok{color:#1d7a3a}.msg.warn{color:#8a6d00}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--yellow);color:#16283f;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .hidden{display:none!important}
 .viatura-wrap{display:flex;align-items:stretch;gap:0}
-.viatura-wrap .prefix{background:#1b2740;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center}
+.viatura-wrap .prefix{background:#eef1f5;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center}
 .viatura-wrap input{border-radius:0 10px 10px 0;text-align:center;letter-spacing:2px}
+.fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line2);box-shadow:0 -4px 16px rgba(22,40,63,.12)}
+.fixed-bar-inner{max-width:672px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.fixed-bar-inner{grid-template-columns:1fr 1fr}.fixed-bar-inner .btn-wa{grid-column:1 / -1}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="topbar"></div>
 <header class="top">
   <h1>Gerador de Mensagem <span>de Operação</span></h1>
   <p>Policiamento Rodoviário — preencha os campos e gere a mensagem pronta para o WhatsApp.</p>
@@ -104,7 +107,7 @@ footer.credit .credit-text span{color:var(--muted);font-size:14px}
 <!-- START SCREEN -->
 <section id="startScreen">
   <div class="card">
-    <h2><span class="bar"></span>Qual operação é?</h2>
+    <h2><span class="bar"></span>Qual é a operação?</h2>
     <p class="hint" style="margin-top:0">Escolha o tipo de operação para começar. Dá para trocar depois sem perder o que foi preenchido.</p>
     <div class="mode-cards">
       <button type="button" class="mode-card" data-start-mode="radar"><strong>📡 Radar</strong><span>Operação Impacto / Controle de Velocidade (Radar) — pontos pré-cadastrados.</span></button>
@@ -126,144 +129,139 @@ footer.credit .credit-text span{color:var(--muted);font-size:14px}
     </div>
   </div>
 
-  <div class="layout">
-    <div>
-      <!-- COMMON -->
-      <div class="card">
-        <h2><span class="bar"></span>Dados da operação</h2>
-        <div data-fisc-only>
-          <label for="opName">Nome da operação</label>
-          <input type="text" id="opName" value="Impacto / Feriados e Compras Final de Ano">
-          <div class="hint">Aparece no título, em letras maiúsculas. Ex.: Impacto / Feriados e Compras Final de Ano</div>
+  <!-- SINGLE COLUMN: form first, preview below (same as the Muse app) -->
+  <div>
+    <!-- COMMON -->
+    <div class="card">
+      <h2><span class="bar"></span>Dados da operação</h2>
+      <div class="row" style="margin-bottom:4px">
+        <button type="button" class="btn btn-yellow" id="useSavedBtn" style="flex:1">Usar meus dados salvos</button>
+        <button type="button" class="btn btn-light" id="clearBtn" style="flex:1">Limpar / Nova operação</button>
+      </div>
+      <div class="hint">“Usar meus dados salvos” preenche BOp, equipe, viatura, SP e rodovia. “Limpar” esvazia todos os campos.</div>
+      <div data-fisc-only>
+        <label for="opName">Nome da operação</label>
+        <input type="text" id="opName" placeholder="Ex.: Impacto / Feriados e Compras Final de Ano">
+        <div class="hint">Aparece no título, em letras maiúsculas.</div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="period">Período</label>
+          <select id="period"><option value="" selected>Selecione</option><option value="Manhã">Manhã</option><option value="Tarde">Tarde</option><option value="Noite">Noite</option></select>
         </div>
-        <div class="row">
-          <div>
-            <label for="period">Período</label>
-            <select id="period"><option>Manhã</option><option>Tarde</option><option selected>Noite</option></select>
-          </div>
-          <div class="small">
-            <label for="day">Dia</label>
-            <input type="number" id="day" min="1" max="31" inputmode="numeric">
-          </div>
+        <div class="small">
+          <label for="day">Dia</label>
+          <input type="text" id="day" inputmode="numeric" maxlength="2">
         </div>
-        <label for="batalhao">Batalhão</label>
-        <input type="text" id="batalhao" value="Segundo Batalhão de Polícia Rodoviária">
-        <label for="bop">Equipe Patrulha da BOp</label>
-        <input type="text" id="bop" value="270/8">
-        <div class="hint">Na mensagem sai como: <i>Equipe Patrulha da BOp 270/8:</i></div>
+      </div>
+      <label for="batalhao">Batalhão</label>
+      <input type="text" id="batalhao" placeholder="Ex.: Segundo">
+      <label for="bop">Equipe Patrulha da BOp</label>
+      <input type="text" id="bop" placeholder="Ex.: 270/8">
+      <div class="hint">Na mensagem sai como: <i>Equipe Patrulha da BOp 270/8:</i></div>
 
-        <label>Equipe — policiais</label>
-        <div id="officers"></div>
-        <button type="button" class="btn btn-dark" id="addOfficer" style="margin-top:6px">+ Adicionar policial</button>
-        <div class="hint">Escolha a patente e digite o nome. O nome sai com a primeira letra de cada palavra em maiúscula, inclusive nome composto (João Pedro).</div>
+      <label>Equipe — policiais</label>
+      <div id="officers"></div>
+      <button type="button" class="btn btn-dark" id="addOfficer" style="margin-top:6px">+ Adicionar policial</button>
+      <div class="hint">Escolha a patente e digite o nome. O nome sai com a primeira letra de cada palavra em maiúscula, inclusive nome composto (João Pedro).</div>
 
-        <label>Viatura</label>
-        <div class="viatura-wrap"><span class="prefix">R-023</span><input type="text" id="viaturaSuffix" inputmode="numeric" maxlength="2" placeholder="12" value="12" aria-label="Últimos 2 números da viatura"></div>
-        <div class="hint">O prefixo R-023 é fixo — digite só os últimos 2 números.</div>
+      <label>Viatura</label>
+      <div class="viatura-wrap"><span class="prefix">R-023</span><input type="text" id="viaturaSuffix" inputmode="numeric" maxlength="2" placeholder="12" aria-label="Últimos 2 números da viatura"></div>
+      <div class="hint">O prefixo R-023 é fixo — digite só os últimos 2 números.</div>
+    </div>
+
+    <!-- FISCALIZAÇÃO -->
+    <div class="card" data-fisc-only>
+      <h2><span class="bar"></span>Fiscalização</h2>
+      <label>Priorizando fiscalizações de</label>
+      <div class="chips">
+        <label><input type="checkbox" class="fisc-type" value="Automóveis"> Automóveis</label>
+        <label><input type="checkbox" class="fisc-type" value="Motocicletas"> Motocicletas</label>
+        <label><input type="checkbox" class="fisc-type" value="Utilitários"> Utilitários</label>
       </div>
 
-      <!-- FISCALIZAÇÃO -->
-      <div class="card" data-fisc-only>
-        <h2><span class="bar"></span>Fiscalização</h2>
-        <label>Priorizando fiscalizações de</label>
-        <div class="chips">
-          <label><input type="checkbox" class="fisc-type" value="Automóveis" checked> Automóveis</label>
-          <label><input type="checkbox" class="fisc-type" value="Motocicletas" checked> Motocicletas</label>
-          <label><input type="checkbox" class="fisc-type" value="Utilitários" checked> Utilitários</label>
+      <label>Foi feito em SP ou SPA?</label>
+      <div class="toggle">
+        <button type="button" id="locSP" class="active">SP</button>
+        <button type="button" id="locSPA">SPA</button>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <div data-sp-only>
+          <label for="spNumber">Rodovia SP-</label>
+          <input type="text" id="spNumber" inputmode="numeric" placeholder="Ex.: 270">
         </div>
-
-        <label>Foi feito em SP ou SPA?</label>
-        <div class="toggle">
-          <button type="button" id="locSP" class="active">SP</button>
-          <button type="button" id="locSPA">SPA</button>
+        <div data-spa-only class="hidden">
+          <label for="spaNumber">SPA-</label>
+          <input type="text" id="spaNumber" inputmode="numeric" placeholder="Ex.: 442">
         </div>
-
-        <div class="row" style="margin-top:14px">
-          <div data-sp-only>
-            <label for="spNumber">Rodovia SP-</label>
-            <input type="text" id="spNumber" inputmode="numeric" value="270">
-          </div>
-          <div data-spa-only class="hidden">
-            <label for="spaNumber">SPA-</label>
-            <input type="text" id="spaNumber" inputmode="numeric" value="442">
-          </div>
-          <div data-spa-only class="hidden">
-            <label for="spaSpNumber">SP (da SPA)</label>
-            <input type="text" id="spaSpNumber" inputmode="numeric" value="266">
-          </div>
-          <div>
-            <label for="kmInput">Km</label>
-            <input type="text" id="kmInput" inputmode="numeric" placeholder="413400">
-            <div class="hint" id="kmHint">Digite só os números do km: após os 3 primeiros entra o + (413400 vira 413+400).</div>
-          </div>
+        <div data-spa-only class="hidden">
+          <label for="spaSpNumber">SP (da SPA)</label>
+          <input type="text" id="spaSpNumber" inputmode="numeric" placeholder="Ex.: 266">
         </div>
-
-        <button type="button" class="btn btn-yellow btn-block" id="lookupBtn" style="margin-top:14px">Buscar nome da rodovia e município</button>
-        <div class="msg" id="lookupMsg"></div>
-
-        <label for="roadName">Nome da rodovia</label>
-        <input type="text" id="roadName" value="Rodovia Raposo Tavares">
-        <label for="municipality">Município</label>
-        <input type="text" id="municipality" value="Palmital" placeholder="Ex.: Palmital">
-      </div>
-
-      <!-- RADAR -->
-      <div class="card" data-radar-only>
-        <h2><span class="bar"></span>Local do radar — ponto pré-cadastrado</h2>
-        <p class="hint" style="margin-top:0">Escolha o ponto. Rodovia, km e município são preenchidos automaticamente — não há campos manuais de local no Radar.</p>
-        <div id="radarPoints"></div>
-        <div class="summary" id="radarSummary">Selecione um ponto de radar acima.</div>
-      </div>
-
-      <!-- RESULTS -->
-      <div class="card" data-fisc-only>
-        <h2><span class="bar"></span>Resultados</h2>
-        <div class="row">
-          <div><label for="fiscCount">Veículos Fiscalizados</label><input type="text" id="fiscCount" inputmode="numeric" value="20"></div>
-          <div><label for="etilometro">Testes de Etilômetro</label><input type="text" id="etilometro" inputmode="numeric" value="20"></div>
-          <div><label for="rde">RD-e</label><input type="text" id="rde" inputmode="numeric" value="01"></div>
+        <div>
+          <label for="kmInput">Km</label>
+          <input type="text" id="kmInput" inputmode="numeric" placeholder="Ex.: 413+400">
+          <div class="hint" id="kmHint">Digite só os números do km: após os 3 primeiros entra o + (413400 vira 413+400).</div>
         </div>
-        <label>Artigos — AIT</label>
-        <div id="aitList"></div>
-        <button type="button" class="btn btn-dark" id="addAit" style="margin-top:6px">+ Adicionar artigo</button>
-        <div class="hint">Digite o artigo e o número romano — ele sai em caixa alta na mensagem mesmo digitado em minúsculo (xviii → XVIII). Para Diversos, digite “Diversos” no campo do artigo.</div>
       </div>
 
-      <div class="card" data-radar-only>
-        <h2><span class="bar"></span>Resultado</h2>
-        <label for="flaggedCount">Veículos flagrados com excesso de velocidade</label>
-        <input type="text" id="flaggedCount" inputmode="numeric" value="60">
-      </div>
+      <button type="button" class="btn btn-yellow btn-block" id="lookupBtn" style="margin-top:14px">Buscar nome da rodovia e município</button>
+      <div class="msg" id="lookupMsg"></div>
 
-      <!-- PHOTOS -->
-      <div class="card">
-        <h2><span class="bar"></span>Fotos</h2>
-        <p class="hint" id="photoHint" style="margin-top:0"></p>
-        <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
-        <button type="button" class="btn btn-dark" id="photoBtn">📷 Subir imagem</button>
-        <span id="photoCounter" style="margin-left:10px;color:var(--muted);font-size:14px"></span>
-        <div class="photos" id="photoGrid"></div>
+      <label for="roadName">Nome da rodovia</label>
+      <input type="text" id="roadName" placeholder="Ex.: Rodovia Raposo Tavares">
+      <label for="municipality">Município</label>
+      <input type="text" id="municipality" placeholder="Ex.: Palmital">
+    </div>
+
+    <!-- RADAR -->
+    <div class="card" data-radar-only>
+      <h2><span class="bar"></span>Local do radar — ponto pré-cadastrado</h2>
+      <p class="hint" style="margin-top:0">Escolha o ponto. Rodovia, km e município são preenchidos automaticamente — não há campos manuais de local no Radar.</p>
+      <div id="radarPoints"></div>
+      <div class="summary" id="radarSummary">Selecione um ponto de radar acima.</div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card" data-fisc-only>
+      <h2><span class="bar"></span>Resultados</h2>
+      <div class="row">
+        <div><label for="fiscCount">Veículos Fiscalizados</label><input type="text" id="fiscCount" inputmode="numeric" placeholder="0"></div>
+        <div><label for="etilometro">Testes de Etilômetro</label><input type="text" id="etilometro" inputmode="numeric" placeholder="0"></div>
+        <div><label for="rde">RD-e</label><input type="text" id="rde" inputmode="numeric" placeholder="0"></div>
       </div>
+      <label>Artigos — AIT</label>
+      <div id="aitList"></div>
+      <button type="button" class="btn btn-dark" id="addAit" style="margin-top:6px">+ Adicionar artigo</button>
+      <div class="hint">Digite o artigo e o número romano — ele sai em caixa alta na mensagem mesmo digitado em minúsculo (xviii → XVIII). Para Diversos, digite “Diversos” no campo do artigo.</div>
+    </div>
+
+    <div class="card" data-radar-only>
+      <h2><span class="bar"></span>Resultado</h2>
+      <label for="flaggedCount">Veículos flagrados com excesso de velocidade</label>
+      <input type="text" id="flaggedCount" inputmode="numeric" placeholder="Ex.: 60">
+    </div>
+
+    <!-- PHOTOS -->
+    <div class="card">
+      <h2><span class="bar"></span>Fotos</h2>
+      <p class="hint" id="photoHint" style="margin-top:0"></p>
+      <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+      <button type="button" class="btn btn-dark" id="photoBtn">📷 Subir imagem</button>
+      <span id="photoCounter" style="margin-left:10px;color:var(--muted);font-size:14px"></span>
+      <div class="photos" id="photoGrid"></div>
     </div>
 
     <!-- PREVIEW -->
-    <div class="preview-col">
-      <div class="card">
-        <div class="preview-head"><b>Prévia — WhatsApp</b><span style="color:var(--muted);font-size:13px">ao vivo</span></div>
-        <div class="preview" id="preview"></div>
-        <div class="actions">
-          <button type="button" class="btn btn-green btn-block" id="copyBtn">📋 Copiar mensagem</button>
-          <div class="row2">
-            <button type="button" class="btn btn-dark" id="saveBtn">💾 Salvar</button>
-            <button type="button" class="btn btn-yellow" id="waBtn">💬 Enviar no WhatsApp</button>
-          </div>
-        </div>
-        <div class="note">Enviar no WhatsApp: se o celular permitir, texto e fotos vão juntos pelo compartilhamento do aparelho. Se as fotos não forem junto, o texto já fica copiado — é só colar na conversa e anexar as fotos.</div>
-        <div id="historyWrap" style="margin-top:16px">
-          <h2 style="font-size:16px"><span class="bar"></span>Histórico salvo</h2>
-          <div id="historyList"></div>
-          <div class="hint" id="historyEmpty">Nada salvo ainda. Use “Salvar” para guardar uma mensagem neste aparelho.</div>
-        </div>
+    <div class="card">
+      <div class="preview-head"><b>Prévia — WhatsApp</b><span style="color:var(--muted);font-size:13px">ao vivo</span></div>
+      <div class="preview" id="preview"></div>
+      <div class="note">Enviar no WhatsApp: se o celular permitir, texto e fotos vão juntos pelo compartilhamento do aparelho. Se as fotos não forem junto, o texto já fica copiado — é só colar na conversa e anexar as fotos.</div>
+      <div id="historyWrap" style="margin-top:16px">
+        <h2 style="font-size:22px"><span class="bar"></span>Histórico salvo</h2>
+        <div id="historyList"></div>
+        <div class="hint" id="historyEmpty">Nada salvo ainda. Use “Salvar” para guardar uma mensagem neste aparelho.</div>
       </div>
     </div>
   </div>
@@ -274,6 +272,15 @@ footer.credit .credit-text span{color:var(--muted);font-size:14px}
   </footer>
 </section>
 </div>
+
+<div class="fixed-bar">
+  <div class="fixed-bar-inner">
+    <button type="button" class="btn btn-green btn-wa" id="waBtn">💬 Enviar no WhatsApp</button>
+    <button type="button" class="btn btn-yellow" id="copyBtn">📋 Copiar mensagem</button>
+    <button type="button" class="btn btn-dark" id="saveBtn">💾 Salvar</button>
+  </div>
+</div>
+
 <div id="toast"></div>
 <script>
 (function(){
@@ -286,12 +293,14 @@ var RADAR_POINTS=[
  {id:"270-434", sp:"270", kmRaw:"434900", dir:"LESTE", road:"Rodovia Raposo Tavares", mun:"Assis", label:"SP-270 \u00b7 Km 434+900 \u00b7 LESTE", sub:"Rodovia Raposo Tavares \u2014 Assis/SP"},
  {id:"333-422", sp:"333", kmRaw:"422000", dir:"OESTE", road:"Rodovia Miguel Jubran", mun:"Tarum\u00e3", label:"SP-333 \u00b7 Km 422+000 \u00b7 OESTE", sub:"Rodovia Miguel Jubran \u2014 Tarum\u00e3/SP"}
 ];
+var BLANK="___";
+function blank(v){var s=String(v==null?"":v).trim();return s?s:BLANK}
 var state={
  mode:null, loc:"SP",
- officers:[{rank:"Cb",name:"David"},{rank:"Sd",name:"Jo\u00e3o"}],
- ait:[{art:"230",roman:"XVIII",qty:"01"},{art:"Diversos",roman:"",qty:"03"}],
- kmDigits:"413400",
- radarPointId:"270-439",
+ officers:[{rank:"Cb",name:""},{rank:"Sd",name:""}],
+ ait:[{art:"",roman:"",qty:""}],
+ kmDigits:"",
+ radarPointId:null,
  photos:[]
 };
 function todayDay(){return new Date().getDate()}
@@ -327,42 +336,50 @@ function renderPreviewText(t){
 }
 function periodWord(){
  var p=$("period").value;
+ if(!p) return BLANK;
  return p==="Manh\u00e3"?"manh\u00e3":p==="Tarde"?"tarde":"noite";
 }
-function officersText(){
- return state.officers.map(function(o){return o.rank+" PM "+capitalizeName(o.name)}).join("\n");
+function batalhaoText(){
+ var b=$("batalhao").value.trim();
+ if(!b) return BLANK;
+ if(/batalh/i.test(b)) return b;
+ return b+" Batalh\u00e3o de Pol\u00edcia Rodovi\u00e1ria";
 }
-function viatura(){return "R-023"+String($("viaturaSuffix").value||"").replace(/\D/g,"").slice(0,2)}
+function officersText(){
+ return state.officers.map(function(o){var n=capitalizeName(o.name);return o.rank+" PM "+(n||BLANK)}).join("\n");
+}
+function viatura(){var s=String($("viaturaSuffix").value||"").replace(/\D/g,"").slice(0,2);return "R-023"+(s||BLANK)}
 function buildMessage(){
- var day=$("day").value||todayDay();
- var bat=$("batalhao").value.trim()||"Segundo Batalh\u00e3o de Pol\u00edcia Rodovi\u00e1ria";
- var bop=$("bop").value.trim()||"270/8";
+ var day=blank($("day").value);
+ var bat=batalhaoText();
+ var bop=blank($("bop").value);
  var head="Na "+periodWord()+" de hoje ("+day+"), Policiais Militares do "+bat+", realizaram ";
  if(state.mode==="radar"){
-   var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId})||RADAR_POINTS[0];
-   var kmMsg=kmForMessage(pt.kmRaw);
+   var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId});
+   var locLine=pt
+     ? "A opera\u00e7\u00e3o ocorreu na SP-"+pt.sp+" "+pt.road+", Km "+kmForMessage(pt.kmRaw)+", munic\u00edpio de "+pt.mun+"/SP, resultando em: "
+     : "A opera\u00e7\u00e3o ocorreu na "+BLANK+", Km "+BLANK+", munic\u00edpio de "+BLANK+"/SP, resultando em: ";
    return "*POLICIAMENTO RODOVI\u00c1RIO REALIZA OPERA\u00c7\u00c3O IMPACTO / CONTROLE DE VELOCIDADE (RADAR)*\n\n"
    +head+"a \u201cOpera\u00e7\u00e3o Impacto / Controle de Velocidade (Radar)\u201d, a fim de coibir condutores de ve\u00edculos a dirigirem em excesso de velocidade, bem como demais infra\u00e7\u00f5es de tr\u00e2nsito para evitar graves sinistros.\n\n"
    +"*Equipe Patrulha da BOp "+bop+":*\n"+officersText()+"\n\n"
    +"*Viatura:* "+viatura()+"\n\n"
-   +"A opera\u00e7\u00e3o ocorreu na SP-"+pt.sp+" "+pt.road+", Km "+kmMsg+", munic\u00edpio de "+pt.mun+"/SP, resultando em: \n\n"
-   +"*"+($("flaggedCount").value||"0")+" ve\u00edculos flagrados com excesso de velocidade.*";
+   +locLine+"\n\n"
+   +"*"+blank($("flaggedCount").value)+" ve\u00edculos flagrados com excesso de velocidade.*";
  }
- var opName=($("opName").value.trim()||"Impacto / Feriados e Compras Final de Ano").toUpperCase();
+ var opRaw=$("opName").value.trim();
+ var opName=opRaw?opRaw.toUpperCase():BLANK;
  var types=Array.prototype.slice.call(document.querySelectorAll(".fisc-type:checked")).map(function(c){return c.value});
- var typesTxt=types.length===0?"Autom\u00f3veis":types.length===1?types[0]:types.slice(0,-1).join(", ")+" e "+types[types.length-1];
+ var typesTxt=types.length===0?BLANK:types.length===1?types[0]:types.slice(0,-1).join(", ")+" e "+types[types.length-1];
  var locLine;
  if(state.loc==="SPA"){
-   var spa=($("spaNumber").value.trim()||"442");
-   var sps=($("spaSpNumber").value.trim()||"266");
-   locLine="A opera\u00e7\u00e3o ocorreu na SPA-"+spa+"/"+sps+", "+$("roadName").value.trim()+", Km "+formatKmSPA(state.kmDigits)+" - munic\u00edpio de "+$("municipality").value.trim()+"/SP, resultando em:";
+   locLine="A opera\u00e7\u00e3o ocorreu na SPA-"+blank($("spaNumber").value)+"/"+blank($("spaSpNumber").value)+", "+blank($("roadName").value)+", Km "+(state.kmDigits?formatKmSPA(state.kmDigits):BLANK)+" - munic\u00edpio de "+blank($("municipality").value)+"/SP, resultando em:";
  }else{
-   locLine="A opera\u00e7\u00e3o ocorreu na SP-"+$("spNumber").value.trim()+" "+$("roadName").value.trim()+", Km "+kmForMessage(state.kmDigits)+", munic\u00edpio de "+$("municipality").value.trim()+"/SP, resultando em:";
+   locLine="A opera\u00e7\u00e3o ocorreu na SP-"+blank($("spNumber").value)+" "+blank($("roadName").value)+", Km "+(state.kmDigits?kmForMessage(state.kmDigits):BLANK)+", munic\u00edpio de "+blank($("municipality").value)+"/SP, resultando em:";
  }
  var lines=[];
  lines.push("*POLICIAMENTO RODOVI\u00c1RIO REALIZA OPERA\u00c7\u00c3O \""+opName+"\"*");
  lines.push("");
- lines.push(head+"a Opera\u00e7\u00e3o \u201c"+capitalizeTitle($("opName").value.trim()||"Impacto / Feriados e Compras Final de Ano")+"\u201d, priorizando fiscaliza\u00e7\u00f5es de ("+typesTxt+"), a fim de coibir os condutores a dirigirem sob influ\u00eancia de \u00e1lcool, bem como demais infra\u00e7\u00f5es de tr\u00e2nsito e evitar graves sinistros, al\u00e9m de combate a il\u00edcitos penais.");
+ lines.push(head+"a Opera\u00e7\u00e3o \u201c"+(opRaw||BLANK)+"\u201d, priorizando fiscaliza\u00e7\u00f5es de ("+typesTxt+"), a fim de coibir os condutores a dirigirem sob influ\u00eancia de \u00e1lcool, bem como demais infra\u00e7\u00f5es de tr\u00e2nsito e evitar graves sinistros, al\u00e9m de combate a il\u00edcitos penais.");
  lines.push("");
  lines.push("*Equipe Patrulha da BOp "+bop+":*");
  lines.push(officersText());
@@ -371,48 +388,43 @@ function buildMessage(){
  lines.push("");
  lines.push(locLine);
  lines.push("");
- lines.push("*Ve\u00edculos Fiscalizados:* "+($("fiscCount").value||"0"));
- lines.push("*Testes de Etil\u00f4metro:* "+($("etilometro").value||"0"));
+ lines.push("*Ve\u00edculos Fiscalizados:* "+blank($("fiscCount").value));
+ lines.push("*Testes de Etil\u00f4metro:* "+blank($("etilometro").value));
  state.ait.forEach(function(a){
    var art=String(a.art||"").trim();
-   if(!art) return;
-   if(art.toLowerCase()==="diversos"){lines.push("*AIT Art. Diversos:* "+(a.qty||"0"));}
-   else if(a.roman&&String(a.roman).trim()){lines.push("*AIT Art. "+art+", "+String(a.roman).trim().toUpperCase()+":* "+(a.qty||"0"));}
-   else{lines.push("*AIT Art. "+art+":* "+(a.qty||"0"));}
+   var qty=blank(a.qty);
+   if(!art){lines.push("*AIT Art. "+BLANK+":* "+qty);return;}
+   if(art.toLowerCase()==="diversos"){lines.push("*AIT Art. Diversos:* "+qty);}
+   else if(a.roman&&String(a.roman).trim()){lines.push("*AIT Art. "+art+", "+String(a.roman).trim().toUpperCase()+":* "+qty);}
+   else{lines.push("*AIT Art. "+art+", "+BLANK+":* "+qty);}
  });
- lines.push("*RD-e:* "+($("rde").value||"0"));
+ lines.push("*RD-e:* "+blank($("rde").value));
  return lines.join("\n");
 }
-function capitalizeTitle(s){
- // keep the operation name as typed in the body (only title is uppercased)
- return s;
-}
 function update(){
+ if(!state.mode){return}
  var msg=buildMessage();
  $("preview").innerHTML=renderPreviewText(msg);
- // mode visibility
  document.querySelectorAll("[data-fisc-only]").forEach(function(el){el.classList.toggle("hidden",state.mode!=="fiscalizacao")});
  document.querySelectorAll("[data-radar-only]").forEach(function(el){el.classList.toggle("hidden",state.mode!=="radar")});
  $("tabRadar").classList.toggle("active",state.mode==="radar");
  $("tabFisc").classList.toggle("active",state.mode==="fiscalizacao");
- // SPA/SP fields
  document.querySelectorAll("[data-sp-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SP")});
  document.querySelectorAll("[data-spa-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SPA")});
  $("locSP").classList.toggle("active",state.loc==="SP");
  $("locSPA").classList.toggle("active",state.loc==="SPA");
  $("kmHint").textContent=state.loc==="SPA"?"Digite s\u00f3 os n\u00fameros do km: 1700 vira 1,700.":"Digite s\u00f3 os n\u00fameros do km: ap\u00f3s os 3 primeiros entra o + (413400 vira 413+400).";
- // km display
+ $("kmInput").placeholder=state.loc==="SPA"?"Ex.: 1,700":"Ex.: 413+400";
  var kmEl=$("kmInput");
  var disp=state.loc==="SPA"?formatKmSPA(state.kmDigits):formatKmSP(state.kmDigits);
  if(document.activeElement!==kmEl) kmEl.value=disp;
- // radar summary
- var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId})||RADAR_POINTS[0];
- $("radarSummary").textContent="Local: SP-"+pt.sp+" "+pt.road+", Km "+kmForMessage(pt.kmRaw)+" ("+pt.dir+"), munic\u00edpio de "+pt.mun+"/SP";
- // photos
+ var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId});
+ $("radarSummary").textContent=pt
+   ? "Local: SP-"+pt.sp+" "+pt.road+", Km "+kmForMessage(pt.kmRaw)+" ("+pt.dir+"), munic\u00edpio de "+pt.mun+"/SP"
+   : "Selecione um ponto de radar acima.";
  var max=state.mode==="radar"?3:1;
  $("photoHint").textContent=state.mode==="radar"?"Suba at\u00e9 3 imagens do radar.":"Suba 1 imagem.";
  $("photoCounter").textContent="("+state.photos.length+" de "+max+")";
- saveState();
 }
 function renderOfficers(){
  var box=$("officers"); box.innerHTML="";
@@ -433,11 +445,11 @@ function renderAit(){
  var box=$("aitList"); box.innerHTML="";
  state.ait.forEach(function(a,i){
    var row=document.createElement("div"); row.className="ait-row";
-   var art=document.createElement("input"); art.type="text"; art.className="art"; art.value=a.art; art.placeholder="Art. ex.: 230 ou Diversos";
+   var art=document.createElement("input"); art.type="text"; art.className="art"; art.value=a.art; art.placeholder="Ex.: 230, XVIII ou Diversos";
    art.addEventListener("input",function(){state.ait[i].art=art.value;update()});
    var rom=document.createElement("input"); rom.type="text"; rom.className="roman"; rom.value=a.roman; rom.placeholder="XVIII";
    rom.addEventListener("input",function(){state.ait[i].roman=rom.value.toUpperCase();update()});
-   var qty=document.createElement("input"); qty.type="text"; qty.className="qty"; qty.value=a.qty; qty.inputMode="numeric"; qty.placeholder="01";
+   var qty=document.createElement("input"); qty.type="text"; qty.className="qty"; qty.value=a.qty; qty.inputMode="numeric"; qty.placeholder="0";
    qty.addEventListener("input",function(){state.ait[i].qty=qty.value;update()});
    var del=document.createElement("button"); del.type="button"; del.className="icon-btn"; del.textContent="\u00d7";
    del.addEventListener("click",function(){state.ait.splice(i,1);renderAit();update()});
@@ -468,32 +480,6 @@ function toast(msg){
  var t=$("toast"); t.textContent=msg; t.style.display="block";
  setTimeout(function(){t.style.display="none"},2600);
 }
-function saveState(){
- try{
-  var s={mode:state.mode,loc:state.loc,officers:state.officers,ait:state.ait,kmDigits:state.kmDigits,radarPointId:state.radarPointId,
-   opName:$("opName").value,period:$("period").value,day:$("day").value,batalhao:$("batalhao").value,bop:$("bop").value,
-   viaturaSuffix:$("viaturaSuffix").value,spNumber:$("spNumber").value,spaNumber:$("spaNumber").value,spaSpNumber:$("spaSpNumber").value,
-   roadName:$("roadName").value,municipality:$("municipality").value,fiscCount:$("fiscCount").value,etilometro:$("etilometro").value,
-   rde:$("rde").value,flaggedCount:$("flaggedCount").value,
-   types:Array.prototype.slice.call(document.querySelectorAll(".fisc-type:checked")).map(function(c){return c.value})};
-  localStorage.setItem("geradorOperacaoState",JSON.stringify(s));
- }catch(e){}
-}
-function loadState(){
- try{
-  var raw=localStorage.getItem("geradorOperacaoState"); if(!raw) return;
-  var s=JSON.parse(raw); if(!s) return;
-  if(s.mode) state.mode=s.mode; if(s.loc) state.loc=s.loc;
-  if(Array.isArray(s.officers)&&s.officers.length) state.officers=s.officers;
-  if(Array.isArray(s.ait)&&s.ait.length) state.ait=s.ait;
-  if(s.kmDigits) state.kmDigits=s.kmDigits;
-  if(s.radarPointId) state.radarPointId=s.radarPointId;
-  var map={opName:"opName",period:"period",day:"day",batalhao:"batalhao",bop:"bop",viaturaSuffix:"viaturaSuffix",spNumber:"spNumber",spaNumber:"spaNumber",spaSpNumber:"spaSpNumber",roadName:"roadName",municipality:"municipality",fiscCount:"fiscCount",etilometro:"etilometro",rde:"rde",flaggedCount:"flaggedCount"};
-  Object.keys(map).forEach(function(k){if(s[k]!=null) $(map[k]).value=s[k]});
-  if(Array.isArray(s.types)){document.querySelectorAll(".fisc-type").forEach(function(c){c.checked=s.types.indexOf(c.value)>=0})}
- }catch(e){}
-}
-// history
 function getHistory(){try{return JSON.parse(localStorage.getItem("geradorOperacaoHistorico")||"[]")}catch(e){return[]}}
 function renderHistory(){
  var h=getHistory(); var list=$("historyList"); list.innerHTML="";
@@ -512,7 +498,6 @@ function renderHistory(){
    d.appendChild(head); d.appendChild(pre); d.appendChild(btns); list.appendChild(d);
  });
 }
-// lookup
 function lookupRoad(){
  var msg=$("lookupMsg");
  if(state.loc==="SPA"){
@@ -541,10 +526,8 @@ function lookupRoad(){
  }
  msg.textContent="N\u00e3o encontrei essa rodovia na tabela. Preencha a rodovia e o munic\u00edpio manualmente \u2014 nada do que voc\u00ea digitou foi apagado."; msg.className="msg warn";
 }
-// mode
-function setMode(m,fromStart){
+function setMode(m){
  state.mode=m;
- if(fromStart){$("period").value=(m==="radar"?"Tarde":"Noite")}
  if(m==="radar"&&state.photos.length>3) state.photos=state.photos.slice(0,3);
  if(m==="fiscalizacao"&&state.photos.length>1) state.photos=state.photos.slice(0,1);
  $("startScreen").classList.add("hidden");
@@ -552,14 +535,36 @@ function setMode(m,fromStart){
  renderRadarPoints(); renderPhotos(); update();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-// events
+function clearAll(){
+ ["opName","day","batalhao","bop","viaturaSuffix","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){$(id).value=""});
+ $("period").value="";
+ document.querySelectorAll(".fisc-type").forEach(function(c){c.checked=false});
+ state.officers=[{rank:"Cb",name:""},{rank:"Sd",name:""}];
+ state.ait=[{art:"",roman:"",qty:""}];
+ state.kmDigits=""; state.radarPointId=null; state.photos=[]; state.loc="SP";
+ $("lookupMsg").textContent="";
+ renderOfficers(); renderAit(); renderRadarPoints(); renderPhotos(); update();
+ toast("Campos limpos \u2014 nova opera\u00e7\u00e3o.");
+}
+function useSaved(){
+ $("bop").value="270/8";
+ state.officers=[{rank:"Cb",name:"Marques"},{rank:"Cb",name:"Ana"}];
+ $("viaturaSuffix").value="12";
+ $("spNumber").value="270";
+ $("roadName").value="Rodovia Raposo Tavares";
+ $("batalhao").value="Segundo";
+ renderOfficers(); update();
+ toast("Dados salvos aplicados!");
+}
 document.querySelectorAll("[data-start-mode]").forEach(function(b){
- b.addEventListener("click",function(){setMode(b.getAttribute("data-start-mode"),true)});
+ b.addEventListener("click",function(){setMode(b.getAttribute("data-start-mode"))});
 });
-$("tabRadar").addEventListener("click",function(){setMode("radar",false)});
-$("tabFisc").addEventListener("click",function(){setMode("fiscalizacao",false)});
+$("tabRadar").addEventListener("click",function(){setMode("radar")});
+$("tabFisc").addEventListener("click",function(){setMode("fiscalizacao")});
+$("useSavedBtn").addEventListener("click",useSaved);
+$("clearBtn").addEventListener("click",clearAll);
 $("addOfficer").addEventListener("click",function(){state.officers.push({rank:"Sd",name:""});renderOfficers();update()});
-$("addAit").addEventListener("click",function(){state.ait.push({art:"",roman:"",qty:"01"});renderAit();update()});
+$("addAit").addEventListener("click",function(){state.ait.push({art:"",roman:"",qty:""});renderAit();update()});
 $("locSP").addEventListener("click",function(){state.loc="SP";update()});
 $("locSPA").addEventListener("click",function(){state.loc="SPA";update()});
 $("lookupBtn").addEventListener("click",lookupRoad);
@@ -605,7 +610,6 @@ $("photoInput").addEventListener("change",function(){
 });
 $("waBtn").addEventListener("click",async function(){
  var text=buildMessage();
- // try native share with files
  try{
    if(navigator.share){
      var files=[];
@@ -627,17 +631,14 @@ $("waBtn").addEventListener("click",async function(){
      await navigator.share({text:text}); return;
    }
  }catch(e){/* fall through to wa.me */}
- // fallback: copy text + open wa.me
  if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text)}catch(e){fallbackCopy(text)}}
  else fallbackCopy(text);
  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
  toast("Texto copiado! Escolha o contato/grupo no WhatsApp e cole, se preciso.");
 });
-// init
-$("day").value=todayDay();
-loadState();
-if(state.mode){$("startScreen").classList.add("hidden");$("app").classList.remove("hidden")}
-renderOfficers(); renderAit(); renderRadarPoints(); renderPhotos(); renderHistory(); update();
+// init — form starts completely empty; nothing is restored or pre-filled on load
+$("day").placeholder=String(todayDay());
+renderOfficers(); renderAit(); renderRadarPoints(); renderPhotos(); renderHistory();
 })();
 </script>
 </body>
