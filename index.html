@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Mensagem de Operação — Policiamento Rodoviário</title>
+<style>
+:root{
+  --bg:#0a0f1c; --panel:#121b30; --panel2:#0e1626; --line:#22304d;
+  --text:#eef2f8; --muted:#9fb0c8; --yellow:#ffd400; --yellow-dark:#c9a800;
+  --green:#22a565; --red:#d64545; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--yellow)}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+header.top{text-align:center;padding:10px 0 4px}
+header.top h1{margin:0;font-size:clamp(22px,4vw,32px);letter-spacing:.3px}
+header.top h1 span{color:var(--yellow)}
+header.top p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}
+h2{margin:0 0 12px;font-size:18px}
+h2 .bar{display:inline-block;width:6px;height:20px;background:var(--yellow);border-radius:3px;margin-right:8px;vertical-align:-3px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0b1425;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 12px;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,212,0,.25)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--yellow)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.row .small{flex:0 0 130px;min-width:110px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none}
+.btn-yellow{background:var(--yellow);color:#111}
+.btn-green{background:var(--green);color:#fff}
+.btn-dark{background:#1b2740;color:var(--text);border:1px solid var(--line)}
+.btn-red{background:transparent;color:#ff8a8a;border:1px solid #5a2b2b}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-block{width:100%}
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.mode-cards{grid-template-columns:1fr}}
+.mode-card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:left;color:var(--text);cursor:pointer;font-family:inherit}
+.mode-card:hover,.mode-card.active{border-color:var(--yellow)}
+.mode-card strong{display:block;font-size:20px;margin-bottom:6px}
+.mode-card span{color:var(--muted);font-size:14px}
+.toggle{display:flex;gap:10px}
+.toggle button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0b1425;color:var(--text);font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
+.toggle button.active{background:var(--yellow);color:#111;border-color:var(--yellow)}
+.chips{display:flex;gap:16px;flex-wrap:wrap}
+.chips label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--text);font-weight:500;cursor:pointer}
+.officer,.ait-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.officer select{flex:0 0 118px}
+.officer input{flex:1}
+.ait-row input.art{flex:1}
+.ait-row input.roman{flex:0 0 110px;text-transform:uppercase}
+.ait-row input.qty{flex:0 0 80px}
+.icon-btn{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#1b2740;color:#ff8a8a;font-size:20px;cursor:pointer}
+.preset{display:block;width:100%;text-align:left;background:#0b1425;border:2px solid var(--line);color:var(--text);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;font-size:16px;font-family:inherit}
+.preset:hover{border-color:var(--yellow)}
+.preset.active{border-color:var(--yellow);background:#241f00}
+.preset small{display:block;color:var(--muted);margin-top:3px}
+.summary{background:#0b1425;border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px}
+.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:900px){.layout{grid-template-columns:1.05fr .95fr}.preview-col{position:sticky;top:14px}}
+.preview{background:#0b141d;border:1px solid #1f3a2a;border-radius:14px;padding:16px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.55;min-height:220px}
+.preview strong{color:#fff}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.preview-head b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#7ee2a8}
+.actions{display:grid;gap:10px;margin-top:14px}
+.actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.actions .row2{grid-template-columns:1fr}}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:10px}
+.photo{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.photo img{width:100%;height:110px;object-fit:cover;display:block}
+.photo button{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.75);color:#fff;font-size:16px;cursor:pointer}
+.history-item{background:#0b1425;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;font-size:13px}
+.history-item pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:8px 0;font-size:13px;color:var(--muted);max-height:140px;overflow:auto}
+.history-item .row-btns{display:flex;gap:8px}
+.history-item .row-btns button{padding:8px 12px;font-size:13px;min-height:36px}
+footer.credit{margin-top:28px;background:#0d1526;border:1px solid var(--line);border-top:4px solid var(--yellow);border-radius:var(--radius);overflow:hidden;text-align:center}
+footer.credit .logo-wrap{height:150px;overflow:hidden;background:#c98f1a}
+footer.credit .logo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
+footer.credit .credit-text{padding:16px 14px 18px}
+footer.credit .credit-text b{display:block;font-size:16px}
+footer.credit .credit-text span{color:var(--muted);font-size:14px}
+.note{background:#241f00;border:1px solid #5a4d00;border-radius:10px;padding:10px 12px;font-size:13px;color:#ffe98a;margin-top:12px}
+.msg{font-size:14px;margin-top:8px;min-height:20px}
+.msg.ok{color:#7ee2a8}.msg.warn{color:#ffb84d}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yellow);color:#111;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.hidden{display:none!important}
+.viatura-wrap{display:flex;align-items:stretch;gap:0}
+.viatura-wrap .prefix{background:#1b2740;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center}
+.viatura-wrap input{border-radius:0 10px 10px 0;text-align:center;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Gerador de Mensagem <span>de Operação</span></h1>
+  <p>Policiamento Rodoviário — preencha os campos e gere a mensagem pronta para o WhatsApp.</p>
+</header>
+
+<!-- START SCREEN -->
+<section id="startScreen">
+  <div class="card">
+    <h2><span class="bar"></span>Qual operação é?</h2>
+    <p class="hint" style="margin-top:0">Escolha o tipo de operação para começar. Dá para trocar depois sem perder o que foi preenchido.</p>
+    <div class="mode-cards">
+      <button type="button" class="mode-card" data-start-mode="radar"><strong>📡 Radar</strong><span>Operação Impacto / Controle de Velocidade (Radar) — pontos pré-cadastrados.</span></button>
+      <button type="button" class="mode-card" data-start-mode="fiscalizacao"><strong>🚓 Fiscalização</strong><span>Operação Impacto / Feriados e Compras Final de Ano — SP ou SPA, resultados e AIT.</span></button>
+    </div>
+  </div>
+  <footer class="credit">
+    <div class="logo-wrap"><img src="logo-policiamento-rodoviario.jpg" alt="Brasão do Policiamento Rodoviário de São Paulo"></div>
+    <div class="credit-text"><b>Sistema criado pela Cb PM Ana</b><span>do 1º Pel (o melhor) da 3ª Cia do 2º BPRv</span></div>
+  </footer>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <div class="card" style="padding:14px 18px">
+    <div class="toggle" role="group" aria-label="Tipo de operação">
+      <button type="button" id="tabRadar">📡 Radar</button>
+      <button type="button" id="tabFisc">🚓 Fiscalização</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- COMMON -->
+      <div class="card">
+        <h2><span class="bar"></span>Dados da operação</h2>
+        <div data-fisc-only>
+          <label for="opName">Nome da operação</label>
+          <input type="text" id="opName" value="Impacto / Feriados e Compras Final de Ano">
+          <div class="hint">Aparece no título, em letras maiúsculas. Ex.: Impacto / Feriados e Compras Final de Ano</div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="period">Período</label>
+            <select id="period"><option>Manhã</option><option>Tarde</option><option selected>Noite</option></select>
+          </div>
+          <div class="small">
+            <label for="day">Dia</label>
+            <input type="number" id="day" min="1" max="31" inputmode="numeric">
+          </div>
+        </div>
+        <label for="batalhao">Batalhão</label>
+        <input type="text" id="batalhao" value="Segundo Batalhão de Polícia Rodoviária">
+        <label for="bop">Equipe Patrulha da BOp</label>
+        <input type="text" id="bop" value="270/8">
+        <div class="hint">Na mensagem sai como: <i>Equipe Patrulha da BOp 270/8:</i></div>
+
+        <label>Equipe — policiais</label>
+        <div id="officers"></div>
+        <button type="button" class="btn btn-dark" id="addOfficer" style="margin-top:6px">+ Adicionar policial</button>
+        <div class="hint">Escolha a patente e digite o nome. O nome sai com a primeira letra de cada palavra em maiúscula, inclusive nome composto (João Pedro).</div>
+
+        <label>Viatura</label>
+        <div class="viatura-wrap"><span class="prefix">R-023</span><input type="text" id="viaturaSuffix" inputmode="numeric" maxlength="2" placeholder="12" value="12" aria-label="Últimos 2 números da viatura"></div>
+        <div class="hint">O prefixo R-023 é fixo — digite só os últimos 2 números.</div>
+      </div>
+
+      <!-- FISCALIZAÇÃO -->
+      <div class="card" data-fisc-only>
+        <h2><span class="bar"></span>Fiscalização</h2>
+        <label>Priorizando fiscalizações de</label>
+        <div class="chips">
+          <label><input type="checkbox" class="fisc-type" value="Automóveis" checked> Automóveis</label>
+          <label><input type="checkbox" class="fisc-type" value="Motocicletas" checked> Motocicletas</label>
+          <label><input type="checkbox" class="fisc-type" value="Utilitários" checked> Utilitários</label>
+        </div>
+
+        <label>Foi feito em SP ou SPA?</label>
+        <div class="toggle">
+          <button type="button" id="locSP" class="active">SP</button>
+          <button type="button" id="locSPA">SPA</button>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <div data-sp-only>
+            <label for="spNumber">Rodovia SP-</label>
+            <input type="text" id="spNumber" inputmode="numeric" value="270">
+          </div>
+          <div data-spa-only class="hidden">
+            <label for="spaNumber">SPA-</label>
+            <input type="text" id="spaNumber" inputmode="numeric" value="442">
+          </div>
+          <div data-spa-only class="hidden">
+            <label for="spaSpNumber">SP (da SPA)</label>
+            <input type="text" id="spaSpNumber" inputmode="numeric" value="266">
+          </div>
+          <div>
+            <label for="kmInput">Km</label>
+            <input type="text" id="kmInput" inputmode="numeric" placeholder="413400">
+            <div class="hint" id="kmHint">Digite só os números do km: após os 3 primeiros entra o + (413400 vira 413+400).</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-yellow btn-block" id="lookupBtn" style="margin-top:14px">Buscar nome da rodovia e município</button>
+        <div class="msg" id="lookupMsg"></div>
+
+        <label for="roadName">Nome da rodovia</label>
+        <input type="text" id="roadName" value="Rodovia Raposo Tavares">
+        <label for="municipality">Município</label>
+        <input type="text" id="municipality" value="Palmital" placeholder="Ex.: Palmital">
+      </div>
+
+      <!-- RADAR -->
+      <div class="card" data-radar-only>
+        <h2><span class="bar"></span>Local do radar — ponto pré-cadastrado</h2>
+        <p class="hint" style="margin-top:0">Escolha o ponto. Rodovia, km e município são preenchidos automaticamente — não há campos manuais de local no Radar.</p>
+        <div id="radarPoints"></div>
+        <div class="summary" id="radarSummary">Selecione um ponto de radar acima.</div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="card" data-fisc-only>
+        <h2><span class="bar"></span>Resultados</h2>
+        <div class="row">
+          <div><label for="fiscCount">Veículos Fiscalizados</label><input type="text" id="fiscCount" inputmode="numeric" value="20"></div>
+          <div><label for="etilometro">Testes de Etilômetro</label><input type="text" id="etilometro" inputmode="numeric" value="20"></div>
+          <div><label for="rde">RD-e</label><input type="text" id="rde" inputmode="numeric" value="01"></div>
+        </div>
+        <label>Artigos — AIT</label>
+        <div id="aitList"></div>
+        <button type="button" class="btn btn-dark" id="addAit" style="margin-top:6px">+ Adicionar artigo</button>
+        <div class="hint">Digite o artigo e o número romano — ele sai em caixa alta na mensagem mesmo digitado em minúsculo (xviii → XVIII). Para Diversos, digite “Diversos” no campo do artigo.</div>
+      </div>
+
+      <div class="card" data-radar-only>
+        <h2><span class="bar"></span>Resultado</h2>
+        <label for="flaggedCount">Veículos flagrados com excesso de velocidade</label>
+        <input type="text" id="flaggedCount" inputmode="numeric" value="60">
+      </div>
+
+      <!-- PHOTOS -->
+      <div class="card">
+        <h2><span class="bar"></span>Fotos</h2>
+        <p class="hint" id="photoHint" style="margin-top:0"></p>
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+        <button type="button" class="btn btn-dark" id="photoBtn">📷 Subir imagem</button>
+        <span id="photoCounter" style="margin-left:10px;color:var(--muted);font-size:14px"></span>
+        <div class="photos" id="photoGrid"></div>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview-col">
+      <div class="card">
+        <div class="preview-head"><b>Prévia — WhatsApp</b><span style="color:var(--muted);font-size:13px">ao vivo</span></div>
+        <div class="preview" id="preview"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-green btn-block" id="copyBtn">📋 Copiar mensagem</button>
+          <div class="row2">
+            <button type="button" class="btn btn-dark" id="saveBtn">💾 Salvar</button>
+            <button type="button" class="btn btn-yellow" id="waBtn">💬 Enviar no WhatsApp</button>
+          </div>
+        </div>
+        <div class="note">Enviar no WhatsApp: se o celular permitir, texto e fotos vão juntos pelo compartilhamento do aparelho. Se as fotos não forem junto, o texto já fica copiado — é só colar na conversa e anexar as fotos.</div>
+        <div id="historyWrap" style="margin-top:16px">
+          <h2 style="font-size:16px"><span class="bar"></span>Histórico salvo</h2>
+          <div id="historyList"></div>
+          <div class="hint" id="historyEmpty">Nada salvo ainda. Use “Salvar” para guardar uma mensagem neste aparelho.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="credit">
+    <div class="logo-wrap"><img src="logo-policiamento-rodoviario.jpg" alt="Brasão do Policiamento Rodoviário de São Paulo"></div>
+    <div class="credit-text"><b>Sistema criado pela Cb PM Ana</b><span>do 1º Pel (o melhor) da 3ª Cia do 2º BPRv</span></div>
+  </footer>
+</section>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var RANKS=["Sd","Cb","3\u00b0 Sgt","2\u00b0 Sgt","1\u00b0 Sgt","Subten"];
+var RADAR_POINTS=[
+ {id:"270-439", sp:"270", kmRaw:"439000", dir:"LESTE", road:"Rodovia Raposo Tavares", mun:"Assis", label:"SP-270 \u00b7 Km 439+000 \u00b7 LESTE", sub:"Rodovia Raposo Tavares \u2014 Assis/SP"},
+ {id:"270-435", sp:"270", kmRaw:"435000", dir:"OESTE", road:"Rodovia Raposo Tavares", mun:"Assis", label:"SP-270 \u00b7 Km 435+000 \u00b7 OESTE", sub:"Rodovia Raposo Tavares \u2014 Assis/SP"},
+ {id:"270-434", sp:"270", kmRaw:"434900", dir:"LESTE", road:"Rodovia Raposo Tavares", mun:"Assis", label:"SP-270 \u00b7 Km 434+900 \u00b7 LESTE", sub:"Rodovia Raposo Tavares \u2014 Assis/SP"},
+ {id:"333-422", sp:"333", kmRaw:"422000", dir:"OESTE", road:"Rodovia Miguel Jubran", mun:"Tarum\u00e3", label:"SP-333 \u00b7 Km 422+000 \u00b7 OESTE", sub:"Rodovia Miguel Jubran \u2014 Tarum\u00e3/SP"}
+];
+var state={
+ mode:null, loc:"SP",
+ officers:[{rank:"Cb",name:"David"},{rank:"Sd",name:"Jo\u00e3o"}],
+ ait:[{art:"230",roman:"XVIII",qty:"01"},{art:"Diversos",roman:"",qty:"03"}],
+ kmDigits:"413400",
+ radarPointId:"270-439",
+ photos:[]
+};
+function todayDay(){return new Date().getDate()}
+function capitalizeName(s){
+ return String(s||"").trim().split(/\s+/).filter(Boolean).map(function(w){
+   return w.split("-").map(function(p){return p? p.charAt(0).toUpperCase()+p.slice(1).toLowerCase() : p}).join("-");
+ }).join(" ");
+}
+function formatKmSP(digits){
+ digits=String(digits||"").replace(/\D/g,"");
+ if(!digits) return "";
+ if(digits.length<=3) return digits+"+000";
+ return digits.slice(0,digits.length-3)+"+"+digits.slice(-3);
+}
+function kmForMessage(digits){
+ var f=formatKmSP(digits);
+ return f.replace(/\+000$/,"");
+}
+function formatKmSPA(digits){
+ digits=String(digits||"").replace(/\D/g,"");
+ if(!digits) return "";
+ return digits.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+}
+function kmInt(digits){
+ digits=String(digits||"").replace(/\D/g,"");
+ if(!digits) return NaN;
+ if(digits.length<=3) return parseInt(digits,10);
+ return parseInt(digits.slice(0,digits.length-3),10);
+}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function renderPreviewText(t){
+ return esc(t).replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
+}
+function periodWord(){
+ var p=$("period").value;
+ return p==="Manh\u00e3"?"manh\u00e3":p==="Tarde"?"tarde":"noite";
+}
+function officersText(){
+ return state.officers.map(function(o){return o.rank+" PM "+capitalizeName(o.name)}).join("\n");
+}
+function viatura(){return "R-023"+String($("viaturaSuffix").value||"").replace(/\D/g,"").slice(0,2)}
+function buildMessage(){
+ var day=$("day").value||todayDay();
+ var bat=$("batalhao").value.trim()||"Segundo Batalh\u00e3o de Pol\u00edcia Rodovi\u00e1ria";
+ var bop=$("bop").value.trim()||"270/8";
+ var head="Na "+periodWord()+" de hoje ("+day+"), Policiais Militares do "+bat+", realizaram ";
+ if(state.mode==="radar"){
+   var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId})||RADAR_POINTS[0];
+   var kmMsg=kmForMessage(pt.kmRaw);
+   return "*POLICIAMENTO RODOVI\u00c1RIO REALIZA OPERA\u00c7\u00c3O IMPACTO / CONTROLE DE VELOCIDADE (RADAR)*\n\n"
+   +head+"a \u201cOpera\u00e7\u00e3o Impacto / Controle de Velocidade (Radar)\u201d, a fim de coibir condutores de ve\u00edculos a dirigirem em excesso de velocidade, bem como demais infra\u00e7\u00f5es de tr\u00e2nsito para evitar graves sinistros.\n\n"
+   +"*Equipe Patrulha da BOp "+bop+":*\n"+officersText()+"\n\n"
+   +"*Viatura:* "+viatura()+"\n\n"
+   +"A opera\u00e7\u00e3o ocorreu na SP-"+pt.sp+" "+pt.road+", Km "+kmMsg+", munic\u00edpio de "+pt.mun+"/SP, resultando em: \n\n"
+   +"*"+($("flaggedCount").value||"0")+" ve\u00edculos flagrados com excesso de velocidade.*";
+ }
+ var opName=($("opName").value.trim()||"Impacto / Feriados e Compras Final de Ano").toUpperCase();
+ var types=Array.prototype.slice.call(document.querySelectorAll(".fisc-type:checked")).map(function(c){return c.value});
+ var typesTxt=types.length===0?"Autom\u00f3veis":types.length===1?types[0]:types.slice(0,-1).join(", ")+" e "+types[types.length-1];
+ var locLine;
+ if(state.loc==="SPA"){
+   var spa=($("spaNumber").value.trim()||"442");
+   var sps=($("spaSpNumber").value.trim()||"266");
+   locLine="A opera\u00e7\u00e3o ocorreu na SPA-"+spa+"/"+sps+", "+$("roadName").value.trim()+", Km "+formatKmSPA(state.kmDigits)+" - munic\u00edpio de "+$("municipality").value.trim()+"/SP, resultando em:";
+ }else{
+   locLine="A opera\u00e7\u00e3o ocorreu na SP-"+$("spNumber").value.trim()+" "+$("roadName").value.trim()+", Km "+kmForMessage(state.kmDigits)+", munic\u00edpio de "+$("municipality").value.trim()+"/SP, resultando em:";
+ }
+ var lines=[];
+ lines.push("*POLICIAMENTO RODOVI\u00c1RIO REALIZA OPERA\u00c7\u00c3O \""+opName+"\"*");
+ lines.push("");
+ lines.push(head+"a Opera\u00e7\u00e3o \u201c"+capitalizeTitle($("opName").value.trim()||"Impacto / Feriados e Compras Final de Ano")+"\u201d, priorizando fiscaliza\u00e7\u00f5es de ("+typesTxt+"), a fim de coibir os condutores a dirigirem sob influ\u00eancia de \u00e1lcool, bem como demais infra\u00e7\u00f5es de tr\u00e2nsito e evitar graves sinistros, al\u00e9m de combate a il\u00edcitos penais.");
+ lines.push("");
+ lines.push("*Equipe Patrulha da BOp "+bop+":*");
+ lines.push(officersText());
+ lines.push("");
+ lines.push("Viatura: "+viatura());
+ lines.push("");
+ lines.push(locLine);
+ lines.push("");
+ lines.push("*Ve\u00edculos Fiscalizados:* "+($("fiscCount").value||"0"));
+ lines.push("*Testes de Etil\u00f4metro:* "+($("etilometro").value||"0"));
+ state.ait.forEach(function(a){
+   var art=String(a.art||"").trim();
+   if(!art) return;
+   if(art.toLowerCase()==="diversos"){lines.push("*AIT Art. Diversos:* "+(a.qty||"0"));}
+   else if(a.roman&&String(a.roman).trim()){lines.push("*AIT Art. "+art+", "+String(a.roman).trim().toUpperCase()+":* "+(a.qty||"0"));}
+   else{lines.push("*AIT Art. "+art+":* "+(a.qty||"0"));}
+ });
+ lines.push("*RD-e:* "+($("rde").value||"0"));
+ return lines.join("\n");
+}
+function capitalizeTitle(s){
+ // keep the operation name as typed in the body (only title is uppercased)
+ return s;
+}
+function update(){
+ var msg=buildMessage();
+ $("preview").innerHTML=renderPreviewText(msg);
+ // mode visibility
+ document.querySelectorAll("[data-fisc-only]").forEach(function(el){el.classList.toggle("hidden",state.mode!=="fiscalizacao")});
+ document.querySelectorAll("[data-radar-only]").forEach(function(el){el.classList.toggle("hidden",state.mode!=="radar")});
+ $("tabRadar").classList.toggle("active",state.mode==="radar");
+ $("tabFisc").classList.toggle("active",state.mode==="fiscalizacao");
+ // SPA/SP fields
+ document.querySelectorAll("[data-sp-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SP")});
+ document.querySelectorAll("[data-spa-only]").forEach(function(el){el.classList.toggle("hidden",state.loc!=="SPA")});
+ $("locSP").classList.toggle("active",state.loc==="SP");
+ $("locSPA").classList.toggle("active",state.loc==="SPA");
+ $("kmHint").textContent=state.loc==="SPA"?"Digite s\u00f3 os n\u00fameros do km: 1700 vira 1,700.":"Digite s\u00f3 os n\u00fameros do km: ap\u00f3s os 3 primeiros entra o + (413400 vira 413+400).";
+ // km display
+ var kmEl=$("kmInput");
+ var disp=state.loc==="SPA"?formatKmSPA(state.kmDigits):formatKmSP(state.kmDigits);
+ if(document.activeElement!==kmEl) kmEl.value=disp;
+ // radar summary
+ var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId})||RADAR_POINTS[0];
+ $("radarSummary").textContent="Local: SP-"+pt.sp+" "+pt.road+", Km "+kmForMessage(pt.kmRaw)+" ("+pt.dir+"), munic\u00edpio de "+pt.mun+"/SP";
+ // photos
+ var max=state.mode==="radar"?3:1;
+ $("photoHint").textContent=state.mode==="radar"?"Suba at\u00e9 3 imagens do radar.":"Suba 1 imagem.";
+ $("photoCounter").textContent="("+state.photos.length+" de "+max+")";
+ saveState();
+}
+function renderOfficers(){
+ var box=$("officers"); box.innerHTML="";
+ state.officers.forEach(function(o,i){
+   var row=document.createElement("div"); row.className="officer";
+   var sel=document.createElement("select");
+   RANKS.forEach(function(r){var op=document.createElement("option");op.value=r;op.textContent=r;if(r===o.rank)op.selected=true;sel.appendChild(op)});
+   sel.addEventListener("change",function(){state.officers[i].rank=sel.value;update()});
+   var inp=document.createElement("input"); inp.type="text"; inp.value=o.name; inp.placeholder="Nome do policial";
+   inp.addEventListener("input",function(){state.officers[i].name=inp.value;update()});
+   inp.addEventListener("blur",function(){inp.value=capitalizeName(inp.value);state.officers[i].name=inp.value;update()});
+   var del=document.createElement("button"); del.type="button"; del.className="icon-btn"; del.textContent="\u00d7"; del.title="Remover";
+   del.addEventListener("click",function(){if(state.officers.length>1){state.officers.splice(i,1);renderOfficers();update()}});
+   row.appendChild(sel); row.appendChild(inp); row.appendChild(del); box.appendChild(row);
+ });
+}
+function renderAit(){
+ var box=$("aitList"); box.innerHTML="";
+ state.ait.forEach(function(a,i){
+   var row=document.createElement("div"); row.className="ait-row";
+   var art=document.createElement("input"); art.type="text"; art.className="art"; art.value=a.art; art.placeholder="Art. ex.: 230 ou Diversos";
+   art.addEventListener("input",function(){state.ait[i].art=art.value;update()});
+   var rom=document.createElement("input"); rom.type="text"; rom.className="roman"; rom.value=a.roman; rom.placeholder="XVIII";
+   rom.addEventListener("input",function(){state.ait[i].roman=rom.value.toUpperCase();update()});
+   var qty=document.createElement("input"); qty.type="text"; qty.className="qty"; qty.value=a.qty; qty.inputMode="numeric"; qty.placeholder="01";
+   qty.addEventListener("input",function(){state.ait[i].qty=qty.value;update()});
+   var del=document.createElement("button"); del.type="button"; del.className="icon-btn"; del.textContent="\u00d7";
+   del.addEventListener("click",function(){state.ait.splice(i,1);renderAit();update()});
+   row.appendChild(art); row.appendChild(rom); row.appendChild(qty); row.appendChild(del); box.appendChild(row);
+ });
+}
+function renderRadarPoints(){
+ var box=$("radarPoints"); box.innerHTML="";
+ RADAR_POINTS.forEach(function(p){
+   var b=document.createElement("button"); b.type="button";
+   b.className="preset"+(state.radarPointId===p.id?" active":"");
+   b.innerHTML="<strong>"+esc(p.label)+"</strong><small>"+esc(p.sub)+"</small>";
+   b.addEventListener("click",function(){state.radarPointId=p.id;renderRadarPoints();update()});
+   box.appendChild(b);
+ });
+}
+function renderPhotos(){
+ var grid=$("photoGrid"); grid.innerHTML="";
+ state.photos.forEach(function(ph,i){
+   var d=document.createElement("div"); d.className="photo";
+   var img=document.createElement("img"); img.src=ph.dataUrl; img.alt=ph.name;
+   var b=document.createElement("button"); b.type="button"; b.textContent="\u00d7"; b.title="Remover imagem";
+   b.addEventListener("click",function(){state.photos.splice(i,1);renderPhotos();update()});
+   d.appendChild(img); d.appendChild(b); grid.appendChild(d);
+ });
+}
+function toast(msg){
+ var t=$("toast"); t.textContent=msg; t.style.display="block";
+ setTimeout(function(){t.style.display="none"},2600);
+}
+function saveState(){
+ try{
+  var s={mode:state.mode,loc:state.loc,officers:state.officers,ait:state.ait,kmDigits:state.kmDigits,radarPointId:state.radarPointId,
+   opName:$("opName").value,period:$("period").value,day:$("day").value,batalhao:$("batalhao").value,bop:$("bop").value,
+   viaturaSuffix:$("viaturaSuffix").value,spNumber:$("spNumber").value,spaNumber:$("spaNumber").value,spaSpNumber:$("spaSpNumber").value,
+   roadName:$("roadName").value,municipality:$("municipality").value,fiscCount:$("fiscCount").value,etilometro:$("etilometro").value,
+   rde:$("rde").value,flaggedCount:$("flaggedCount").value,
+   types:Array.prototype.slice.call(document.querySelectorAll(".fisc-type:checked")).map(function(c){return c.value})};
+  localStorage.setItem("geradorOperacaoState",JSON.stringify(s));
+ }catch(e){}
+}
+function loadState(){
+ try{
+  var raw=localStorage.getItem("geradorOperacaoState"); if(!raw) return;
+  var s=JSON.parse(raw); if(!s) return;
+  if(s.mode) state.mode=s.mode; if(s.loc) state.loc=s.loc;
+  if(Array.isArray(s.officers)&&s.officers.length) state.officers=s.officers;
+  if(Array.isArray(s.ait)&&s.ait.length) state.ait=s.ait;
+  if(s.kmDigits) state.kmDigits=s.kmDigits;
+  if(s.radarPointId) state.radarPointId=s.radarPointId;
+  var map={opName:"opName",period:"period",day:"day",batalhao:"batalhao",bop:"bop",viaturaSuffix:"viaturaSuffix",spNumber:"spNumber",spaNumber:"spaNumber",spaSpNumber:"spaSpNumber",roadName:"roadName",municipality:"municipality",fiscCount:"fiscCount",etilometro:"etilometro",rde:"rde",flaggedCount:"flaggedCount"};
+  Object.keys(map).forEach(function(k){if(s[k]!=null) $(map[k]).value=s[k]});
+  if(Array.isArray(s.types)){document.querySelectorAll(".fisc-type").forEach(function(c){c.checked=s.types.indexOf(c.value)>=0})}
+ }catch(e){}
+}
+// history
+function getHistory(){try{return JSON.parse(localStorage.getItem("geradorOperacaoHistorico")||"[]")}catch(e){return[]}}
+function renderHistory(){
+ var h=getHistory(); var list=$("historyList"); list.innerHTML="";
+ $("historyEmpty").style.display=h.length?"none":"block";
+ h.slice().reverse().forEach(function(item,revIdx){
+   var idx=h.length-1-revIdx;
+   var d=document.createElement("div"); d.className="history-item";
+   var head=document.createElement("div"); head.innerHTML="<b>"+esc(item.mode==="radar"?"Radar":"Fiscaliza\u00e7\u00e3o")+"</b> \u00b7 "+esc(item.date);
+   var pre=document.createElement("pre"); pre.textContent=item.text;
+   var btns=document.createElement("div"); btns.className="row-btns";
+   var cp=document.createElement("button"); cp.type="button"; cp.className="btn btn-dark"; cp.textContent="Copiar";
+   cp.addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(item.text);toast("Mensagem copiada!")});
+   var del=document.createElement("button"); del.type="button"; del.className="btn btn-red"; del.textContent="Excluir";
+   del.addEventListener("click",function(){var hh=getHistory();hh.splice(idx,1);localStorage.setItem("geradorOperacaoHistorico",JSON.stringify(hh));renderHistory()});
+   btns.appendChild(cp); btns.appendChild(del);
+   d.appendChild(head); d.appendChild(pre); d.appendChild(btns); list.appendChild(d);
+ });
+}
+// lookup
+function lookupRoad(){
+ var msg=$("lookupMsg");
+ if(state.loc==="SPA"){
+   if(($("spaNumber").value.trim()==="442")&&($("spaSpNumber").value.trim()==="266")){
+     $("roadName").value="Rodovia Benedito Pires"; $("municipality").value="C\u00e2ndido Mota";
+     msg.textContent="Encontrado: Rodovia Benedito Pires \u2014 C\u00e2ndido Mota/SP."; msg.className="msg ok"; update(); return;
+   }
+   msg.textContent="N\u00e3o encontrei essa SPA na tabela. Preencha a rodovia e o munic\u00edpio manualmente \u2014 nada do que voc\u00ea digitou foi apagado."; msg.className="msg warn"; return;
+ }
+ var sp=$("spNumber").value.trim();
+ var km=kmInt(state.kmDigits);
+ if(sp==="270"){
+   $("roadName").value="Rodovia Raposo Tavares";
+   if(!isNaN(km)&&km>=405&&km<=432){$("municipality").value="Palmital";msg.textContent="Encontrado: Rodovia Raposo Tavares \u2014 Palmital/SP.";msg.className="msg ok";}
+   else if(!isNaN(km)&&km>=433&&km<=460){$("municipality").value="Assis";msg.textContent="Encontrado: Rodovia Raposo Tavares \u2014 Assis/SP.";msg.className="msg ok";}
+   else if(!isNaN(km)&&km>=380&&km<=404){$("municipality").value="Salto Grande";msg.textContent="Encontrado: Rodovia Raposo Tavares \u2014 Salto Grande/SP.";msg.className="msg ok";}
+   else{msg.textContent="Rodovia encontrada (Raposo Tavares), mas o munic\u00edpio para esse km n\u00e3o est\u00e1 na tabela. Preencha o munic\u00edpio manualmente.";msg.className="msg warn";}
+   update(); return;
+ }
+ if(sp==="333"){
+   $("roadName").value="Rodovia Miguel Jubran";
+   if(!isNaN(km)&&km>=410&&km<=435){$("municipality").value="Tarum\u00e3";msg.textContent="Encontrado: Rodovia Miguel Jubran \u2014 Tarum\u00e3/SP.";msg.className="msg ok";}
+   else if(!isNaN(km)&&km>=400&&km<=409){$("municipality").value="Assis";msg.textContent="Encontrado: Rodovia Miguel Jubran \u2014 Assis/SP.";msg.className="msg ok";}
+   else{msg.textContent="Rodovia encontrada (Miguel Jubran), mas o munic\u00edpio para esse km n\u00e3o est\u00e1 na tabela. Preencha o munic\u00edpio manualmente.";msg.className="msg warn";}
+   update(); return;
+ }
+ msg.textContent="N\u00e3o encontrei essa rodovia na tabela. Preencha a rodovia e o munic\u00edpio manualmente \u2014 nada do que voc\u00ea digitou foi apagado."; msg.className="msg warn";
+}
+// mode
+function setMode(m,fromStart){
+ state.mode=m;
+ if(fromStart){$("period").value=(m==="radar"?"Tarde":"Noite")}
+ if(m==="radar"&&state.photos.length>3) state.photos=state.photos.slice(0,3);
+ if(m==="fiscalizacao"&&state.photos.length>1) state.photos=state.photos.slice(0,1);
+ $("startScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ renderRadarPoints(); renderPhotos(); update();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+// events
+document.querySelectorAll("[data-start-mode]").forEach(function(b){
+ b.addEventListener("click",function(){setMode(b.getAttribute("data-start-mode"),true)});
+});
+$("tabRadar").addEventListener("click",function(){setMode("radar",false)});
+$("tabFisc").addEventListener("click",function(){setMode("fiscalizacao",false)});
+$("addOfficer").addEventListener("click",function(){state.officers.push({rank:"Sd",name:""});renderOfficers();update()});
+$("addAit").addEventListener("click",function(){state.ait.push({art:"",roman:"",qty:"01"});renderAit();update()});
+$("locSP").addEventListener("click",function(){state.loc="SP";update()});
+$("locSPA").addEventListener("click",function(){state.loc="SPA";update()});
+$("lookupBtn").addEventListener("click",lookupRoad);
+$("kmInput").addEventListener("input",function(){
+ state.kmDigits=$("kmInput").value.replace(/\D/g,"").slice(0,6);
+ var disp=state.loc==="SPA"?formatKmSPA(state.kmDigits):formatKmSP(state.kmDigits);
+ $("kmInput").value=disp; update();
+});
+$("viaturaSuffix").addEventListener("input",function(){
+ $("viaturaSuffix").value=$("viaturaSuffix").value.replace(/\D/g,"").slice(0,2); update();
+});
+["opName","period","day","batalhao","bop","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){
+ $(id).addEventListener("input",update); $(id).addEventListener("change",update);
+});
+document.querySelectorAll(".fisc-type").forEach(function(c){c.addEventListener("change",update)});
+$("copyBtn").addEventListener("click",function(){
+ var t=buildMessage();
+ function done(){toast("Mensagem copiada!")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()});}
+ else{fallbackCopy(t);done();}
+});
+function fallbackCopy(t){
+ var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+ try{document.execCommand("copy")}catch(e){} document.body.removeChild(ta);
+}
+$("saveBtn").addEventListener("click",function(){
+ var h=getHistory();
+ h.push({date:new Date().toLocaleString("pt-BR"),mode:state.mode,text:buildMessage()});
+ try{localStorage.setItem("geradorOperacaoHistorico",JSON.stringify(h))}catch(e){}
+ renderHistory(); toast("Mensagem salva no hist\u00f3rico!");
+});
+$("photoBtn").addEventListener("click",function(){$("photoInput").click()});
+$("photoInput").addEventListener("change",function(){
+ var max=state.mode==="radar"?3:1;
+ var files=Array.prototype.slice.call($("photoInput").files||[]);
+ if(state.photos.length+files.length>max){toast("Limite de "+max+" imagem(ns) neste modo.");files=files.slice(0,Math.max(0,max-state.photos.length))}
+ files.forEach(function(f){
+   var r=new FileReader();
+   r.onload=function(){state.photos.push({name:f.name,dataUrl:r.result});renderPhotos();update()};
+   r.readAsDataURL(f);
+ });
+ $("photoInput").value="";
+});
+$("waBtn").addEventListener("click",async function(){
+ var text=buildMessage();
+ // try native share with files
+ try{
+   if(navigator.share){
+     var files=[];
+     if(state.photos.length&&navigator.canShare){
+       files=state.photos.map(function(p){
+         var m=p.dataUrl.match(/^data:([^;]+);base64,(.*)$/);
+         if(!m) return null;
+         var bin=atob(m[2]); var arr=new Uint8Array(bin.length);
+         for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+         return new File([arr],p.name||"foto.jpg",{type:m[1]});
+       }).filter(Boolean);
+       if(files.length&&navigator.canShare({files:files})){
+         await navigator.share({text:text,files:files}); return;
+       }
+     }
+     if(navigator.canShare&&navigator.canShare({text:text})){
+       await navigator.share({text:text}); return;
+     }
+     await navigator.share({text:text}); return;
+   }
+ }catch(e){/* fall through to wa.me */}
+ // fallback: copy text + open wa.me
+ if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text)}catch(e){fallbackCopy(text)}}
+ else fallbackCopy(text);
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+ toast("Texto copiado! Escolha o contato/grupo no WhatsApp e cole, se preciso.");
+});
+// init
+$("day").value=todayDay();
+loadState();
+if(state.mode){$("startScreen").classList.add("hidden");$("app").classList.remove("hidden")}
+renderOfficers(); renderAit(); renderRadarPoints(); renderPhotos(); renderHistory(); update();
+})();
+</script>
+</body>
+</html>
