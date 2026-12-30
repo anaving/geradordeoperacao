@@ -114,9 +114,10 @@ footer.credit .credit-text span{color:#c7d2e0;font-size:14px}
 .msg.ok{color:#1d7a3a}.msg.warn{color:#8a6d00}
 #toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:var(--yellow);color:#16283f;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 .hidden{display:none!important}
-.viatura-wrap{display:flex;align-items:stretch;gap:0}
-.viatura-wrap .prefix{background:#eef1f5;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;padding:12px 14px;font-weight:700;font-size:16px;display:flex;align-items:center}
-.viatura-wrap input{border-radius:0 10px 10px 0;text-align:center;letter-spacing:2px}
+.viatura-wrap{display:flex;align-items:stretch;gap:0;width:100%;max-width:602px;height:68px;background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.viatura-wrap .prefix{background:#fff;border:0;border-radius:0;padding:0 4px 0 14px;font-weight:700;font-size:18px;display:flex;align-items:center;white-space:nowrap}
+.viatura-wrap input{border:0;border-radius:0;text-align:left;letter-spacing:2px;font-size:18px;font-weight:700;height:100%;padding:0 14px 0 2px;box-shadow:none!important}
+.viatura-wrap input:focus{box-shadow:none!important}
 .fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line2);box-shadow:0 -4px 16px rgba(22,40,63,.12)}
 .fixed-bar-inner{max-width:672px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 </style>
