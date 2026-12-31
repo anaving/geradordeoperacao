@@ -459,8 +459,8 @@ function buildMessage(){
     var art=normalizeArticle(a.art);
     lines.push("*AIT Art. "+(art||BLANK)+":* "+pad2(a.qty));
   });
-  lines.push("*RD-e:* "+pad2($("rde").value));
-  lines.push("*RV-e:* "+pad2($("rve").value));
+  if(String($("rde").value||"").replace(/\D/g,"")) lines.push("*RD-e:* "+pad2($("rde").value));
+  if(String($("rve").value||"").replace(/\D/g,"")) lines.push("*RV-e:* "+pad2($("rve").value));
   return lines.join("\n");
 }
 function showStatus(msg){
