@@ -206,7 +206,7 @@ input:focus,select:focus{border-color:var(--reflective);box-shadow:0 0 0 2px rgb
   <div class="bop-fixed"><span class="bar"></span>Equipe Patrulha da BOp 270/8:</div>
   <div id="officers"></div>
   <button type="button" class="btn btn-dashed" id="addOfficer">Adicionar policial</button>
-  <p class="hint">Escolha a patente e digite o nome. O nome sai com a primeira letra de cada palavra em maiúscula, inclusive nome composto (João Pedro).</p>
+  <p class="hint">Escolha a graduação e digite o nome. O nome sai com a primeira letra de cada palavra em maiúscula, inclusive nome composto (João Pedro).</p>
   <label class="field-label">Viatura — últimos 2 números</label>
   <div class="viatura-wrap" id="viaturaWrap"><span class="prefix">R-023</span><input type="text" id="viaturaSuffix" inputmode="numeric" maxlength="2" placeholder="12" aria-label="Últimos 2 números da viatura"></div>
   <p class="hint">O R-023 é fixo: digite só os 2 últimos números.</p>
@@ -251,7 +251,7 @@ input:focus,select:focus{border-color:var(--reflective);box-shadow:0 0 0 2px rgb
         </div>
         <div style="grid-column:span 2" class="spa-km">
           <label class="field-label" for="kmInputSpa">Km</label>
-          <input type="text" id="kmInputSpa" inputmode="numeric" placeholder="Ex.: 1,700">
+          <input type="text" id="kmInputSpa" inputmode="numeric" placeholder="Ex.: 1+700">
         </div>
       </div>
     </div>
@@ -282,6 +282,7 @@ input:focus,select:focus{border-color:var(--reflective);box-shadow:0 0 0 2px rgb
       <div><label class="field-label" for="fiscCount">Veículos fiscalizados</label><input type="text" id="fiscCount" inputmode="numeric" placeholder="Ex.: 20"></div>
       <div><label class="field-label" for="etilometro">Testes de etilômetro</label><input type="text" id="etilometro" inputmode="numeric" placeholder="Ex.: 20"></div>
       <div><label class="field-label" for="rde">RD-e</label><input type="text" id="rde" inputmode="numeric" placeholder="Ex.: 01"></div>
+      <div><label class="field-label" for="rve">RV-e</label><input type="text" id="rve" inputmode="numeric" placeholder="Ex.: 01"></div>
     </div>
     <label class="field-label">Autos de infração (AIT) por artigo</label>
     <div id="aitList"></div>
@@ -373,7 +374,8 @@ function kmForMessage(digits){return formatKmSP(digits).replace(/\+000$/,"")}
 function formatKmSPA(digits){
   digits=String(digits||"").replace(/\D/g,"");
   if(!digits)return "";
-  return digits.replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  if(digits.length<=3)return digits+"+000";
+  return digits.slice(0,digits.length-3)+"+"+digits.slice(-3);
 }
 function kmInt(digits){
   digits=String(digits||"").replace(/\D/g,"");
@@ -458,6 +460,7 @@ function buildMessage(){
     lines.push("*AIT Art. "+(art||BLANK)+":* "+pad2(a.qty));
   });
   lines.push("*RD-e:* "+pad2($("rde").value));
+  lines.push("*RV-e:* "+pad2($("rve").value));
   return lines.join("\n");
 }
 function showStatus(msg){
@@ -467,9 +470,12 @@ function showStatus(msg){
 function toast(msg){showStatus(msg);setTimeout(function(){showStatus("")},4000)}
 function kmInputEl(){return state.loc==="SPA"?$("kmInputSpa"):$("kmInput")}
 function syncKmDisplay(){
-  var el=kmInputEl();
-  var disp=state.loc==="SPA"?formatKmSPA(state.kmDigits):formatKmSP(state.kmDigits);
-  if(document.activeElement!==el)el.value=disp;
+  // Fields show only the raw digits while typing; the "+" is added
+  // only in the generated message / preview.
+  ["kmInput","kmInputSpa"].forEach(function(id){
+    var el=$(id);
+    if(el&&document.activeElement!==el)el.value=state.kmDigits;
+  });
 }
 function update(){
   if(!state.mode)return;
@@ -499,7 +505,7 @@ function update(){
   $("locSPA").classList.toggle("active",state.loc==="SPA");
   $("spFields").classList.toggle("hidden",state.loc!=="SP");
   $("spaFields").classList.toggle("hidden",state.loc!=="SPA");
-  $("kmHint").textContent=state.loc==="SPA"?"Digite s\u00f3 os n\u00fameros do km: 1700 vira 1,700.":"Digite s\u00f3 os n\u00fameros do km: ap\u00f3s os 3 primeiros entra o + (413400 vira 413+400).";
+  $("kmHint").textContent=state.loc==="SPA"?"Digite s\u00f3 os n\u00fameros do km: 1700 vira 1+700.":"Digite s\u00f3 os n\u00fameros do km: ap\u00f3s os 3 primeiros entra o + (413400 vira 413+400).";
   syncKmDisplay();
   var pt=RADAR_POINTS.find(function(p){return p.id===state.radarPointId});
   $("radarStatus").textContent=pt
@@ -528,7 +534,7 @@ function renderOfficers(){
   state.officers.forEach(function(o,i){
     var row=document.createElement("div");row.className="officer";
     var sel=document.createElement("select");
-    sel.setAttribute("aria-label","Patente");
+    sel.setAttribute("aria-label","Graduação");
     RANKS.forEach(function(r){var op=document.createElement("option");op.value=r;op.textContent=r+" PM";if(r===o.rank)op.selected=true;sel.appendChild(op)});
     sel.addEventListener("change",function(){state.officers[i].rank=sel.value;update()});
     var inp=document.createElement("input");inp.type="text";inp.value=o.name;inp.placeholder="Nome do policial";
@@ -684,7 +690,7 @@ function setMode(m){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function clearAll(){
-  ["opName","day","batalhao","viaturaSuffix","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){$(id).value=""});
+  ["opName","day","batalhao","viaturaSuffix","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","rve","flaggedCount"].forEach(function(id){$(id).value=""});
   state.period="";state.types=[];
   state.officers=[{rank:"Cb",name:""},{rank:"Sd",name:""}];
   state.ait=[{art:"",qty:""}];
@@ -717,8 +723,7 @@ $("locSPA").addEventListener("click",function(){state.loc="SPA";update()});
 $("lookupBtn").addEventListener("click",lookupRoad);
 function onKmInput(el){
   state.kmDigits=el.value.replace(/\D/g,"").slice(0,6);
-  var disp=state.loc==="SPA"?formatKmSPA(state.kmDigits):formatKmSP(state.kmDigits);
-  el.value=disp;update();
+  el.value=state.kmDigits;update();
 }
 $("kmInput").addEventListener("input",function(){onKmInput($("kmInput"))});
 $("kmInputSpa").addEventListener("input",function(){onKmInput($("kmInputSpa"))});
@@ -726,7 +731,7 @@ $("viaturaWrap").addEventListener("click",function(){$("viaturaSuffix").focus()}
 $("viaturaSuffix").addEventListener("input",function(){
   $("viaturaSuffix").value=$("viaturaSuffix").value.replace(/\D/g,"").slice(0,2);update();
 });
-["opName","day","batalhao","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","flaggedCount"].forEach(function(id){
+["opName","day","batalhao","spNumber","spaNumber","spaSpNumber","roadName","municipality","fiscCount","etilometro","rde","rve","flaggedCount"].forEach(function(id){
   $(id).addEventListener("input",update);$(id).addEventListener("change",update);
 });
 document.querySelectorAll("#periodPills .pill").forEach(function(b){
